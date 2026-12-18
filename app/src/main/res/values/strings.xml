@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Widget Hub</string>
+    <string name="w_small">Hub Small</string>
+    <string name="w_wide">Hub Wide</string>
+    <string name="w_big">Hub Big</string>
+    <string name="d_small">Compact 2x2 tile</string>
+    <string name="d_wide">Wide 4x2 bar</string>
+    <string name="d_big">Large 4x4 panel</string>
+</resources>
