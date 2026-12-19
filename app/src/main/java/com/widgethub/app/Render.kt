@@ -1,66 +1,77 @@
 package com.widgethub.app
 
-import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
 import android.content.ComponentName
 import android.content.Context
-import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Canvas
-import android.graphics.Paint
-import android.graphics.RectF
-import android.view.View
 import android.widget.RemoteViews
+import java.util.Calendar
 
 object Render {
-    const val ACTION_REFRESH = "com.widgethub.app.REFRESH"
+    private fun scaleFor(ctx: Context, wDp: Int, hDp: Int): Float {
+        var sc = minOf(ctx.resources.displayMetrics.density, 2f)
+        while (wDp * sc * hDp * sc * 4f > 1_400_000f && sc > 0.5f) sc *= 0.9f
+        return sc
+    }
 
-    /** Rounded, semi-transparent background drawn as a bitmap (works on every Android version). */
-    private fun bg(ctx: Context, s: Style, color: Int, wDp: Int, hDp: Int): Bitmap {
-        val sc = minOf(ctx.resources.displayMetrics.density, 2f)
-        val w = (wDp * sc).toInt().coerceAtLeast(2)
-        val h = (hDp * sc).toInt().coerceAtLeast(2)
-        val bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
-        val paint = Paint(Paint.ANTI_ALIAS_FLAG)
-        paint.color = color
-        paint.alpha = s.opacity * 255 / 100
-        val r = s.radius * sc
-        Canvas(bmp).drawRoundRect(RectF(0f, 0f, w.toFloat(), h.toFloat()), r, r, paint)
+    /** Demo state so previews in the gallery look alive. */
+    fun demo(key: String): Pair<Int, String> {
+        val today = Logic.today()
+        return when (key) {
+            "counter" -> Pair(7, "")
+            "tally" -> Pair(13, "")
+            "check" -> Pair(3, "")
+            "habit" -> Pair(0, listOf(1, 2, 3, 5, 6, 9, 10, 0).joinToString(",") { (today - it).toString() })
+            "water" -> Pair(5, today.toString())
+            "dice" -> Pair(5, "")
+            "coin" -> Pair(1, "")
+            "eight" -> Pair(5, "")
+            "randnum" -> Pair(42, "")
+            "decide" -> Pair(2, "")
+            "score" -> Pair(0, "7,4")
+            "mood" -> Pair(3, "")
+            "progress" -> Pair(60, "")
+            else -> Pair(0, "")
+        }
+    }
+
+    fun draw(ctx: Context, w: Reg.W, s: Style, n: Int, sd: String, wDp: Int, hDp: Int): Bitmap {
+        val sc = scaleFor(ctx, wDp, hDp)
+        val pw = (wDp * sc).toInt().coerceAtLeast(2)
+        val ph = (hDp * sc).toInt().coerceAtLeast(2)
+        val k = Cfg()
+        k.ctx = ctx
+        k.now = Calendar.getInstance()
+        k.u = sc
+        k.theme = s.theme
+        k.accent = s.accent
+        k.radius = s.radius
+        k.opacity = s.opacity
+        k.font = s.font
+        k.bgStyle = s.bgStyle
+        k.labels = s.showTitle
+        k.h24 = s.h24
+        k.text = if (s.text.isBlank()) w.defText else s.text
+        k.date = if (s.date > 0L) s.date else System.currentTimeMillis() + 30L * 86400000L
+        k.n = n
+        k.sdata = sd
+        k.resolve()
+        val bmp = Bitmap.createBitmap(pw, ph, Bitmap.Config.ARGB_8888)
+        Faces.render(Canvas(bmp), w.key, pw.toFloat(), ph.toFloat(), k)
         return bmp
     }
 
-    fun build(ctx: Context, t: WidgetType, id: Int, s: Style, wDp: Int, hDp: Int): RemoteViews {
+    fun preview(ctx: Context, w: Reg.W, s: Style): Bitmap {
+        val d = demo(w.key)
+        return draw(ctx, w, s, d.first, d.second, w.defW(), w.defH())
+    }
+
+    fun build(ctx: Context, w: Reg.W, id: Int, wDp: Int, hDp: Int): RemoteViews {
         val rv = RemoteViews(ctx.packageName, R.layout.widget_card)
-        val c = t.build(ctx, id)
-        val pal = palette(s)
-
-        rv.setImageViewBitmap(R.id.w_bg, bg(ctx, s, pal.bg, wDp, hDp))
-        rv.setInt(R.id.w_accent, "setBackgroundColor", pal.bar)
-
-        rv.setTextViewText(R.id.w_title, c.title)
-        rv.setTextColor(R.id.w_title, pal.text)
-        rv.setTextViewTextSize(R.id.w_title, android.util.TypedValue.COMPLEX_UNIT_SP, if (hDp > 200) 18f else 15f)
-        rv.setViewVisibility(R.id.w_title, if (s.showTitle) View.VISIBLE else View.GONE)
-
-        rv.setTextViewText(R.id.w_sub, c.sub)
-        rv.setTextColor(R.id.w_sub, pal.sub)
-
-        rv.setTextViewText(R.id.w_footer, if (c.footer.isEmpty()) "${wDp}x${hDp} dp" else "${c.footer} - ${wDp}x${hDp} dp")
-        rv.setTextColor(R.id.w_footer, pal.sub)
-        rv.setTextColor(R.id.w_refresh, pal.sub)
-
-        val flags = PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
-        val open = PendingIntent.getActivity(
-            ctx, 0,
-            Intent(ctx, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
-            flags
-        )
-        rv.setOnClickPendingIntent(R.id.w_root, open)
-
-        val refresh = Intent(ctx, t.provider)
-            .setAction(ACTION_REFRESH)
-            .putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id)
-        rv.setOnClickPendingIntent(R.id.w_refresh, PendingIntent.getBroadcast(ctx, id, refresh, flags))
+        val s = Store.load(ctx, id)
+        rv.setImageViewBitmap(R.id.w_bg, draw(ctx, w, s, Store.getN(ctx, id), Store.getS(ctx, id), wDp, hDp))
+        Zones.wire(ctx, rv, w, id)
         return rv
     }
 
@@ -68,17 +79,35 @@ object Render {
     fun update(ctx: Context, id: Int) {
         val mgr = AppWidgetManager.getInstance(ctx)
         val info = mgr.getAppWidgetInfo(id) ?: return
-        val t = WidgetTypes.byClass(info.provider.className) ?: return
+        val w = Reg.byProvider(info.provider.className) ?: return
         val o = mgr.getAppWidgetOptions(id)
-        val w = o.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 0).takeIf { it > 0 } ?: t.defW
-        val h = o.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 0).takeIf { it > 0 } ?: t.defH
-        mgr.updateAppWidget(id, build(ctx, t, id, Store.load(ctx, id), w, h))
+        val wd = o.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 0).let { if (it > 0) it else w.defW() }
+        val hd = o.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 0).let { if (it > 0) it else w.defH() }
+        try {
+            mgr.updateAppWidget(id, build(ctx, w, id, wd, hd))
+        } catch (e: Exception) {
+            // never crash the launcher because of one widget
+        }
+    }
+
+    private fun idsOf(ctx: Context, w: Reg.W): IntArray {
+        return try {
+            AppWidgetManager.getInstance(ctx).getAppWidgetIds(ComponentName(ctx.packageName, w.provider()))
+        } catch (e: Exception) {
+            IntArray(0)
+        }
     }
 
     fun updateAll(ctx: Context) {
-        val mgr = AppWidgetManager.getInstance(ctx)
-        for (t in WidgetTypes.all) {
-            for (id in mgr.getAppWidgetIds(ComponentName(ctx, t.provider))) update(ctx, id)
-        }
+        for (w in Reg.ALL) for (id in idsOf(ctx, w)) update(ctx, id)
+    }
+
+    fun updateLive(ctx: Context) {
+        for (w in Reg.ALL) if (w.live == 1) for (id in idsOf(ctx, w)) update(ctx, id)
+    }
+
+    fun hasLive(ctx: Context): Boolean {
+        for (w in Reg.ALL) if (w.live == 1 && idsOf(ctx, w).isNotEmpty()) return true
+        return false
     }
 }

@@ -3,125 +3,129 @@ package com.widgethub.app
 import android.content.Context
 import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
-import android.view.Gravity
 import android.view.View
-import android.view.ViewGroup
-import android.widget.FrameLayout
+import android.widget.CheckBox
+import android.widget.HorizontalScrollView
 import android.widget.LinearLayout
 import android.widget.SeekBar
-import android.widget.Switch
 import android.widget.TextView
 
-/** Reusable style controls: theme, accent colour, corner radius, opacity, title on/off. */
+/** Builds the customization controls. Edits the Style in place and calls onChange. */
 object StyleEditor {
-    private val accents = intArrayOf(
-        0xFF6C8CFF.toInt(), 0xFF35C98B.toInt(), 0xFFFF6B6B.toInt(), 0xFFFFB84D.toInt(),
-        0xFFB46CFF.toInt(), 0xFF3DD6E8.toInt(), 0xFFFF7AC6.toInt()
+    private val ACCENTS = intArrayOf(
+        0xFFFF4D00.toInt(), 0xFFFFD400.toInt(), 0xFF00E676.toInt(), 0xFF00B8FF.toInt(),
+        0xFF7C4DFF.toInt(), 0xFFFF2D87.toInt(), 0xFFFFFFFF.toInt(), 0xFFB6FF00.toInt()
     )
-    private val themes = listOf("Dark", "Light", "AMOLED", "Accent")
+    private val THEMES = listOf("Carbon", "Paper", "Void", "Accent")
+    private val FONTS = listOf("Condensed", "Mono", "Heavy", "Serif")
+    private val BGS = listOf("Solid", "Outline", "Shadow", "None", "Grid")
 
-    fun build(ctx: Context, s: Style, onChange: () -> Unit): LinearLayout {
-        val root = LinearLayout(ctx).apply { orientation = LinearLayout.VERTICAL }
-
-        // Theme chips
-        root.add(Ui.section(ctx, "THEME"))
-        val chipRow = LinearLayout(ctx).apply { orientation = LinearLayout.HORIZONTAL }
-        val chips = ArrayList<TextView>()
-        fun paintChips() {
-            chips.forEachIndexed { i, c ->
-                val on = i == s.theme
-                c.setTextColor(if (on) Color.WHITE else Ui.SUB)
-                c.background = Ui.round(ctx, if (on) Ui.ACCENT else Ui.CHIP, 10)
+    private fun chips(ctx: Context, names: List<String>, sel: Int, pick: (Int) -> Unit): View {
+        val row = LinearLayout(ctx)
+        row.orientation = LinearLayout.HORIZONTAL
+        val views = ArrayList<TextView>()
+        fun paint(cur: Int) {
+            for (i in views.indices) {
+                val on = i == cur
+                views[i].background = Ui.round(ctx, if (on) Ui.ACCENT else Ui.CHIP, 10)
+                views[i].setTextColor(if (on) Color.WHITE else Ui.SUB)
             }
         }
-        themes.forEachIndexed { i, name ->
-            val c = Ui.text(ctx, name, 13f, Ui.SUB, true).apply {
-                gravity = Gravity.CENTER
-                setPadding(ctx.dp(6), ctx.dp(10), ctx.dp(6), ctx.dp(10))
-                setOnClickListener {
-                    s.theme = i
-                    paintChips()
-                    onChange()
-                }
+        for (i in names.indices) {
+            val t = Ui.text(ctx, names[i], 13f, Ui.SUB, true)
+            t.setPadding(ctx.dp(14), ctx.dp(8), ctx.dp(14), ctx.dp(8))
+            t.setOnClickListener {
+                paint(i)
+                pick(i)
             }
-            chips.add(c)
-            val lp = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
-            lp.marginEnd = ctx.dp(6)
-            chipRow.addView(c, lp)
+            val lp = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT)
+            lp.rightMargin = ctx.dp(6)
+            row.addView(t, lp)
+            views.add(t)
         }
-        paintChips()
-        root.add(chipRow, 8)
-
-        // Accent swatches
-        root.add(Ui.section(ctx, "ACCENT"), 16)
-        val swRow = LinearLayout(ctx).apply { orientation = LinearLayout.HORIZONTAL }
-        val swatches = ArrayList<View>()
-        fun paintSwatches() {
-            swatches.forEachIndexed { i, v ->
-                v.background = GradientDrawable().apply {
-                    shape = GradientDrawable.OVAL
-                    setColor(accents[i])
-                    if (accents[i] == s.accent) setStroke(ctx.dp(3), Color.WHITE)
-                }
-            }
-        }
-        accents.forEachIndexed { i, col ->
-            val v = FrameLayout(ctx)
-            v.setOnClickListener {
-                s.accent = col
-                paintSwatches()
-                onChange()
-            }
-            swatches.add(v)
-            val lp = LinearLayout.LayoutParams(ctx.dp(34), ctx.dp(34))
-            lp.marginEnd = ctx.dp(10)
-            swRow.addView(v, lp)
-        }
-        paintSwatches()
-        root.add(swRow, 8)
-
-        // Sliders
-        slider(ctx, root, "Corner radius", 0, 40, s.radius, " dp") {
-            s.radius = it
-            onChange()
-        }
-        slider(ctx, root, "Background opacity", 10, 100, s.opacity, "%") {
-            s.opacity = it
-            onChange()
-        }
-
-        // Title switch
-        val sw = Switch(ctx)
-        sw.text = "Show title"
-        sw.isChecked = s.showTitle
-        sw.setTextColor(Ui.TEXT)
-        sw.setOnCheckedChangeListener { _, checked ->
-            s.showTitle = checked
-            onChange()
-        }
-        root.add(sw, 16)
-        return root
+        paint(sel)
+        val sv = HorizontalScrollView(ctx)
+        sv.isHorizontalScrollBarEnabled = false
+        sv.addView(row)
+        return sv
     }
 
-    private fun slider(
-        ctx: Context, root: LinearLayout, label: String,
-        min: Int, max: Int, start: Int, unit: String, onSet: (Int) -> Unit
-    ) {
-        val head = Ui.text(ctx, "$label: $start$unit", 13f, Ui.SUB, true)
-        root.add(head, 16)
+    private fun swatches(ctx: Context, sel: Int, pick: (Int) -> Unit): View {
+        val row = LinearLayout(ctx)
+        row.orientation = LinearLayout.HORIZONTAL
+        val views = ArrayList<View>()
+        fun paint(cur: Int) {
+            for (i in views.indices) {
+                val d = GradientDrawable()
+                d.shape = GradientDrawable.OVAL
+                d.setColor(ACCENTS[i])
+                d.setStroke(ctx.dp(if (ACCENTS[i] == cur) 3 else 1), if (ACCENTS[i] == cur) Color.WHITE else 0x55FFFFFF)
+                views[i].background = d
+            }
+        }
+        for (i in ACCENTS.indices) {
+            val v = View(ctx)
+            v.setOnClickListener {
+                paint(ACCENTS[i])
+                pick(ACCENTS[i])
+            }
+            val lp = LinearLayout.LayoutParams(ctx.dp(32), ctx.dp(32))
+            lp.rightMargin = ctx.dp(8)
+            row.addView(v, lp)
+            views.add(v)
+        }
+        paint(sel)
+        val sv = HorizontalScrollView(ctx)
+        sv.isHorizontalScrollBarEnabled = false
+        sv.addView(row)
+        return sv
+    }
+
+    private fun seek(ctx: Context, label: String, min: Int, max: Int, value: Int, change: (Int) -> Unit): View {
+        val box = LinearLayout(ctx)
+        box.orientation = LinearLayout.VERTICAL
+        val t = Ui.text(ctx, "$label: $value", 13f, Ui.SUB)
+        box.addView(t)
         val sb = SeekBar(ctx)
         sb.max = max - min
-        sb.progress = start - min
+        sb.progress = (value - min).coerceIn(0, max - min)
         sb.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
-            override fun onProgressChanged(bar: SeekBar?, p: Int, fromUser: Boolean) {
-                val v = p + min
-                head.text = "$label: $v$unit"
-                if (fromUser) onSet(v)
+            override fun onProgressChanged(s: SeekBar?, p: Int, user: Boolean) {
+                t.text = "$label: ${p + min}"
+                if (user) change(p + min)
             }
 
-            override fun onStartTrackingTouch(bar: SeekBar?) {}
-            override fun onStopTrackingTouch(bar: SeekBar?) {}
+            override fun onStartTrackingTouch(s: SeekBar?) {}
+            override fun onStopTrackingTouch(s: SeekBar?) {}
         })
-        root.add(sb, 4)
+        box.addView(sb)
+        return box
+    }
+
+    private fun check(ctx: Context, label: String, on: Boolean, change: (Boolean) -> Unit): View {
+        val c = CheckBox(ctx)
+        c.text = label
+        c.setTextColor(Ui.TEXT)
+        c.isChecked = on
+        c.setOnCheckedChangeListener { _, b -> change(b) }
+        return c
+    }
+
+    fun build(ctx: Context, s: Style, onChange: () -> Unit): LinearLayout {
+        val col = LinearLayout(ctx)
+        col.orientation = LinearLayout.VERTICAL
+        col.add(Ui.section(ctx, "THEME"), 0)
+        col.add(chips(ctx, THEMES, s.theme) { s.theme = it; onChange() }, 6)
+        col.add(Ui.section(ctx, "ACCENT"), 14)
+        col.add(swatches(ctx, s.accent) { s.accent = it; onChange() }, 6)
+        col.add(Ui.section(ctx, "FONT"), 14)
+        col.add(chips(ctx, FONTS, s.font) { s.font = it; onChange() }, 6)
+        col.add(Ui.section(ctx, "BACKGROUND"), 14)
+        col.add(chips(ctx, BGS, s.bgStyle) { s.bgStyle = it; onChange() }, 6)
+        col.add(seek(ctx, "Corner radius", 0, 40, s.radius) { s.radius = it; onChange() }, 14)
+        col.add(seek(ctx, "Opacity %", 0, 100, s.opacity) { s.opacity = it; onChange() }, 6)
+        col.add(check(ctx, "Show labels", s.showTitle) { s.showTitle = it; onChange() }, 6)
+        col.add(check(ctx, "24 hour clock", s.h24) { s.h24 = it; onChange() }, 0)
+        return col
     }
 }

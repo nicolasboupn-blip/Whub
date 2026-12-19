@@ -3,132 +3,110 @@ package com.widgethub.app
 import android.app.Activity
 import android.appwidget.AppWidgetManager
 import android.content.ComponentName
-import android.content.Intent
 import android.os.Bundle
-import android.view.Gravity
-import android.widget.FrameLayout
+import android.view.View
+import android.widget.HorizontalScrollView
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.Toast
 
 class MainActivity : Activity() {
+    private var cat = 0
+    private lateinit var gallery: LinearLayout
+    private lateinit var style: Style
+    private var chipViews = ArrayList<android.widget.TextView>()
 
-    private lateinit var content: LinearLayout
+    override fun onCreate(b: Bundle?) {
+        super.onCreate(b)
+        style = Store.global(this)
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        window.statusBarColor = Ui.BG
-        window.navigationBarColor = Ui.BG
-        val scroll = ScrollView(this)
-        scroll.setBackgroundColor(Ui.BG)
-        content = LinearLayout(this)
-        content.orientation = LinearLayout.VERTICAL
-        content.setPadding(dp(20), dp(40), dp(20), dp(40))
-        scroll.addView(content)
-        setContentView(scroll)
-    }
+        val sv = ScrollView(this)
+        sv.setBackgroundColor(Ui.BG)
+        val col = LinearLayout(this)
+        col.orientation = LinearLayout.VERTICAL
+        col.setPadding(dp(16), dp(32), dp(16), dp(32))
+        sv.addView(col)
 
-    override fun onResume() {
-        super.onResume()
-        build()
-    }
+        col.add(Ui.text(this, "Widget Hub", 28f, Ui.TEXT, true))
+        col.add(Ui.text(this, "${Reg.ALL.size} widgets. Pick one, tap Add, then long-press it on the home screen to restyle.", 13f, Ui.SUB), 4)
 
-    private fun build() {
-        content.removeAllViews()
-        val mgr = AppWidgetManager.getInstance(this)
-
-        content.add(Ui.text(this, "Widget Hub", 30f, Ui.TEXT, true))
-        content.add(Ui.text(this, "Widgets for your home screen", 14f, Ui.SUB), 4)
-
-        // ---- Add widgets ----
-        content.add(Ui.section(this, "ADD TO HOME SCREEN"), 28)
-        for (t in WidgetTypes.all) {
-            val card = Ui.card(this)
-            card.add(Ui.text(this, "${t.label}  (${t.size})", 17f, Ui.TEXT, true))
-            card.add(Ui.text(this, t.desc, 13f, Ui.SUB), 2)
-            card.add(Ui.button(this, "Add to home screen") { pin(t) }, 12)
-            content.add(card, 10)
-        }
-        content.add(
-            Ui.text(this, "No button? Long-press your home screen, tap Widgets, find Widget Hub.", 12f, Ui.SUB),
-            10
-        )
-
-        // ---- Placed widgets ----
-        content.add(Ui.section(this, "YOUR WIDGETS"), 28)
-        var count = 0
-        for (t in WidgetTypes.all) {
-            for (id in mgr.getAppWidgetIds(ComponentName(this, t.provider))) {
-                count++
-                val row = Ui.card(this)
-                val custom = if (Store.hasOwn(this, id)) "custom style" else "default style"
-                row.add(Ui.text(this, "${t.label} widget", 15f, Ui.TEXT, true))
-                row.add(Ui.text(this, "$custom - tap to edit", 12f, Ui.SUB), 2)
-                row.setOnClickListener {
-                    startActivity(
-                        Intent(this, ConfigActivity::class.java)
-                            .putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id)
-                            .putExtra("edit", true)
-                    )
-                }
-                content.add(row, 10)
-            }
-        }
-        if (count == 0) {
-            content.add(Ui.text(this, "No widgets on your home screen yet.", 13f, Ui.SUB), 10)
-        }
-
-        // ---- Default style ----
-        content.add(Ui.section(this, "DEFAULT STYLE"), 28)
-        content.add(Ui.text(this, "Used by every widget that has no style of its own.", 12f, Ui.SUB), 4)
-
-        val global = Store.global(this)
-        val previewCard = Ui.card(this)
-        previewCard.gravity = Gravity.CENTER
-        val holder = FrameLayout(this)
-        val wide = WidgetTypes.all[1]
-        previewCard.addView(holder, LinearLayout.LayoutParams(dp(wide.defW), dp(wide.defH)))
-        content.add(previewCard, 10)
-
-        fun preview() {
-            holder.removeAllViews()
-            try {
-                holder.addView(Render.build(this, wide, 0, global, wide.defW, wide.defH).apply(this, holder))
-            } catch (e: Exception) {
-                // preview is optional
-            }
-        }
-        preview()
-
-        val editorCard = Ui.card(this)
-        editorCard.add(StyleEditor.build(this, global) {
-            Store.saveGlobal(this, global)
-            preview()
-            Render.updateAll(this)
+        // default style (used by new widgets)
+        val defaults = Ui.card(this)
+        defaults.visibility = View.GONE
+        defaults.addView(Ui.section(this, "DEFAULT LOOK FOR NEW WIDGETS"))
+        defaults.addView(StyleEditor.build(this, style) {
+            Store.saveGlobal(this, style)
+            fill()
         })
-        content.add(editorCard, 10)
+        col.add(Ui.button(this, "Default look", false) {
+            defaults.visibility = if (defaults.visibility == View.GONE) View.VISIBLE else View.GONE
+        }, 14)
+        col.add(defaults, 10)
 
-        // ---- Tools ----
-        content.add(Ui.section(this, "TOOLS"), 28)
-        content.add(Ui.button(this, "Refresh all widgets", false) {
-            Render.updateAll(this)
-            Toast.makeText(this, "Refreshed", Toast.LENGTH_SHORT).show()
-        }, 10)
-        content.add(Ui.button(this, "Reset custom styles", false) {
-            Store.clearAllOwn(this)
-            Render.updateAll(this)
-            build()
-        }, 10)
+        // category chips
+        val row = LinearLayout(this)
+        row.orientation = LinearLayout.HORIZONTAL
+        for (i in Reg.CATS.indices) {
+            val t = Ui.text(this, Reg.CATS[i], 13f, Ui.SUB, true)
+            t.setPadding(dp(14), dp(8), dp(14), dp(8))
+            t.setOnClickListener {
+                cat = i
+                paintChips()
+                fill()
+            }
+            val lp = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT)
+            lp.rightMargin = dp(6)
+            row.addView(t, lp)
+            chipViews.add(t)
+        }
+        val hs = HorizontalScrollView(this)
+        hs.isHorizontalScrollBarEnabled = false
+        hs.addView(row)
+        col.add(hs, 14)
 
-        content.add(Ui.text(this, "Widget Hub 0.1 - layout and framework. Real widgets come next.", 12f, Ui.SUB), 28)
+        gallery = LinearLayout(this)
+        gallery.orientation = LinearLayout.VERTICAL
+        col.add(gallery, 10)
+
+        setContentView(sv)
+        paintChips()
+        fill()
     }
 
-    private fun pin(t: WidgetType) {
+    private fun paintChips() {
+        for (i in chipViews.indices) {
+            val on = i == cat
+            chipViews[i].background = Ui.round(this, if (on) Ui.ACCENT else Ui.CHIP, 10)
+            chipViews[i].setTextColor(if (on) 0xFFFFFFFF.toInt() else Ui.SUB)
+        }
+    }
+
+    private fun fill() {
+        gallery.removeAllViews()
+        for (w in Reg.inCat(Reg.CATS[cat])) {
+            val card = Ui.card(this)
+            card.addView(Ui.text(this, w.label, 15f, Ui.TEXT, true))
+            val iv = ImageView(this)
+            iv.adjustViewBounds = true
+            try {
+                iv.setImageBitmap(Render.preview(this, w, style))
+            } catch (e: Exception) {
+            }
+            val lp = LinearLayout.LayoutParams(dp(w.defW()), LinearLayout.LayoutParams.WRAP_CONTENT)
+            lp.topMargin = dp(10)
+            card.addView(iv, lp)
+            card.add(Ui.button(this, "Add to home screen") { pin(w) }, 10)
+            gallery.add(card, 10)
+        }
+    }
+
+    private fun pin(w: Reg.W) {
         val mgr = AppWidgetManager.getInstance(this)
         if (mgr.isRequestPinAppWidgetSupported) {
-            mgr.requestPinAppWidget(ComponentName(this, t.provider), null, null)
+            mgr.requestPinAppWidget(ComponentName(packageName, w.provider()), null, null)
         } else {
-            Toast.makeText(this, "Long-press home screen > Widgets > Widget Hub", Toast.LENGTH_LONG).show()
+            Toast.makeText(this, "Long-press the home screen, Widgets, Widget Hub", Toast.LENGTH_LONG).show()
         }
     }
 }

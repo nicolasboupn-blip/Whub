@@ -5,21 +5,17 @@ import android.content.SharedPreferences
 
 /** Look of a widget. One global default, plus an optional override per widget id. */
 data class Style(
-    var theme: Int = 0,            // 0 Dark, 1 Light, 2 AMOLED, 3 Accent
-    var accent: Int = 0xFF6C8CFF.toInt(),
-    var radius: Int = 22,          // corner radius in dp
-    var opacity: Int = 100,        // background opacity in percent
-    var showTitle: Boolean = true
+    var theme: Int = 0,            // 0 Carbon, 1 Paper, 2 Void, 3 Accent
+    var accent: Int = 0xFFFF4D00.toInt(),
+    var radius: Int = 10,
+    var opacity: Int = 100,
+    var showTitle: Boolean = true,
+    var font: Int = 0,
+    var bgStyle: Int = 0,          // 0 solid, 1 outline, 2 hard shadow, 3 none, 4 grid
+    var h24: Boolean = true,
+    var text: String = "",
+    var date: Long = 0L
 )
-
-class Pal(val bg: Int, val text: Int, val sub: Int, val bar: Int)
-
-fun palette(s: Style): Pal = when (s.theme) {
-    1 -> Pal(0xFFF4F5F7.toInt(), 0xFF16181D.toInt(), 0xFF5B6270.toInt(), s.accent)
-    2 -> Pal(0xFF000000.toInt(), 0xFFFFFFFF.toInt(), 0xFFA0A6B2.toInt(), s.accent)
-    3 -> Pal(s.accent, 0xFFFFFFFF.toInt(), 0xCCFFFFFF.toInt(), 0xFFFFFFFF.toInt())
-    else -> Pal(0xFF16181D.toInt(), 0xFFFFFFFF.toInt(), 0xFFA0A6B2.toInt(), s.accent)
-}
 
 object Store {
     private fun p(ctx: Context): SharedPreferences =
@@ -32,7 +28,12 @@ object Store {
             accent = sp.getInt(k + "accent", d.accent),
             radius = sp.getInt(k + "radius", d.radius),
             opacity = sp.getInt(k + "opacity", d.opacity),
-            showTitle = sp.getBoolean(k + "title", d.showTitle)
+            showTitle = sp.getBoolean(k + "title", d.showTitle),
+            font = sp.getInt(k + "font", d.font),
+            bgStyle = sp.getInt(k + "bg", d.bgStyle),
+            h24 = sp.getBoolean(k + "h24", d.h24),
+            text = sp.getString(k + "text", "") ?: "",
+            date = sp.getLong(k + "date", 0L)
         )
     }
 
@@ -42,6 +43,11 @@ object Store {
         ed.putInt(k + "radius", s.radius)
         ed.putInt(k + "opacity", s.opacity)
         ed.putBoolean(k + "title", s.showTitle)
+        ed.putInt(k + "font", s.font)
+        ed.putInt(k + "bg", s.bgStyle)
+        ed.putBoolean(k + "h24", s.h24)
+        ed.putString(k + "text", s.text)
+        ed.putLong(k + "date", s.date)
     }
 
     fun global(ctx: Context): Style = read(p(ctx), "g_")
@@ -64,21 +70,25 @@ object Store {
         ed.apply()
     }
 
-    fun clearOwn(ctx: Context, id: Int) {
-        val sp = p(ctx)
-        val ed = sp.edit()
-        for (k in sp.all.keys) if (k.startsWith("w${id}_")) ed.remove(k)
-        ed.apply()
+    // per-widget state (counters, habit days, dice result, ...)
+    fun getN(ctx: Context, id: Int): Int = p(ctx).getInt("s${id}_n", 0)
+    fun getS(ctx: Context, id: Int): String = p(ctx).getString("s${id}_s", "") ?: ""
+
+    fun setState(ctx: Context, id: Int, n: Int, s: String) {
+        p(ctx).edit().putInt("s${id}_n", n).putString("s${id}_s", s).apply()
+    }
+
+    fun clearState(ctx: Context, id: Int) {
+        p(ctx).edit().remove("s${id}_n").remove("s${id}_s").apply()
     }
 
     fun forget(ctx: Context, ids: IntArray) {
-        for (id in ids) clearOwn(ctx, id)
-    }
-
-    fun clearAllOwn(ctx: Context) {
-        val sp = p(ctx)
-        val ed = sp.edit()
-        for (k in sp.all.keys) if (k.startsWith("w")) ed.remove(k)
+        val ed = p(ctx).edit()
+        for (id in ids) {
+            for (k in p(ctx).all.keys) {
+                if (k.startsWith("w${id}_") || k.startsWith("s${id}_")) ed.remove(k)
+            }
+        }
         ed.apply()
     }
 }
