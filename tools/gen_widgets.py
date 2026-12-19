@@ -121,7 +121,11 @@ TABLE = [
     ("eq", "Equalizer", "ART", 4, 2, 1, 0, 0, ""),
 ]
 
-CATS = ["TIME", "DATE", "DEVICE", "TOOLS", "QUICK", "TEXT", "ART"]
+import sys as _sys
+_sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from widgets2 import TABLE2, CATS2
+TABLE = TABLE + TABLE2
+CATS = ["TIME", "DATE", "DEVICE", "TOOLS", "QUICK", "TEXT", "ART"] + CATS2
 
 
 def jstr(s):

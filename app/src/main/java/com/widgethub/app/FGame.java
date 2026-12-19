@@ -86,7 +86,8 @@ final class FGame {
 
     // ---------- games ----------
     static void rps(Canvas c, float w, float h, Cfg k) {
-        if (k.n < 11) { tap(c, w, h, k, "ROCK PAPER SCISSORS"); return; }
+        int y0 = k.n / 10, cp0 = k.n % 10;
+        if (k.n < 11 || y0 < 1 || y0 > 3 || cp0 < 1 || cp0 > 3) { tap(c, w, h, k, "ROCK PAPER SCISSORS"); return; }
         int y = k.n / 10, cp = k.n % 10;
         String[] nm = {"", "ROCK", "PAPER", "SCISSORS"};
         int res = (y - cp + 3) % 3;

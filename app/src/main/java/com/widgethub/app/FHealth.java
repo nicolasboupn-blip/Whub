@@ -121,7 +121,7 @@ final class FHealth {
         long t = Logic.today();
         int dow = (int) ((t + 3) % 7); // 0 = Monday (epoch day 0 was Thursday)
         String[] dn = {"M", "T", "W", "T", "F", "S", "S"};
-        float gap = k.dp(4f), cw = (w - gap * 6f) / 7f, ch = h * 0.66f;
+        float gap = k.dp(4f), cw = (w - gap * 6f) / 7f, ch = h * 0.56f;
         int cnt = 0;
         for (int i = 0; i < 7; i++) {
             long d = t - dow + i;
@@ -129,7 +129,7 @@ final class FHealth {
             if (on) cnt++;
             float x = i * (cw + gap);
             Gfx.rrect(c, x, 0, x + cw, ch, k.dp(3f), on ? Gfx.fill(k.acc) : Gfx.line(i == dow ? k.fg : Gfx.alpha(k.dim, 120), Math.max(1.5f, k.dp(1.5f))));
-            Gfx.txt(c, dn[i], x + cw / 2f, ch + h * 0.22f, Math.min(h * 0.16f, k.dp(12f)), i == dow ? k.fg : k.dim, Paint.Align.CENTER, k.mono);
+            Gfx.txt(c, dn[i], x + cw / 2f, ch + h * 0.2f, Math.min(h * 0.16f, k.dp(12f)), i == dow ? k.fg : k.dim, Paint.Align.CENTER, k.mono);
         }
         Gfx.lab(c, k, "THIS WEEK " + cnt + "/7", 0, h, Paint.Align.LEFT);
     }
@@ -209,9 +209,9 @@ final class FHealth {
 
     static void top3(Canvas c, float w, float h, Cfg k) {
         String[] ln = Gfx.lines(k.text, 3);
-        float rh = h / 3.4f;
+        float rh = h * 0.86f / 3f;
         for (int i = 0; i < ln.length; i++) {
-            float y = i * rh * 1.12f;
+            float y = i * rh;
             boolean on = (k.n & (1 << i)) != 0;
             float s = rh * 0.7f;
             Gfx.rrect(c, 0, y + rh * 0.15f, s, y + rh * 0.15f + s, s * 0.2f, on ? Gfx.fill(k.acc) : Gfx.line(k.fg, Math.max(1.5f, k.dp(1.8f))));
@@ -226,7 +226,7 @@ final class FHealth {
         String title = ln.length > 0 ? ln[0] : "GOAL";
         int target = 10;
         try { if (ln.length > 1) target = Math.max(1, Integer.parseInt(ln[1].trim())); } catch (Exception e) { target = 10; }
-        Gfx.fit(c, title, "WWWWWWWWWWWW", 0, 0, w, h * 0.22f, k.dim, k.mono, Paint.Align.LEFT, 0f);
+        Gfx.fit(c, title, "WWWWWWWWWWWW", 0, 0, w, h * 0.17f, k.dim, k.mono, Paint.Align.LEFT, 0f);
         Gfx.fit(c, k.n + " / " + target, "000 / 000", 0, h * 0.26f, w, h * 0.62f, k.n >= target ? k.acc : k.fg, k.tf, Paint.Align.LEFT, 0f);
         Gfx.seg(c, 0, h * 0.72f, w, h * 0.84f, 20, (float) k.n / target, k.acc, Gfx.alpha(k.dim, 70), k.dp(2f));
         hint(c, w, h, k, "- TAP", "TAP +");

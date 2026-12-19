@@ -17,7 +17,15 @@ public final class Faces {
             || FProd.draw(key, c, r[2], r[3], k)
             || FQuick.draw(key, c, r[2], r[3], k)
             || FInfo.draw(key, c, r[2], r[3], k)
-            || FArt.draw(key, c, r[2], r[3], k);
+            || FArt.draw(key, c, r[2], r[3], k)
+            || FGame.draw(key, c, r[2], r[3], k)
+            || FHealth.draw(key, c, r[2], r[3], k)
+            || FWorld.draw(key, c, r[2], r[3], k)
+            || FCycle.draw(key, c, r[2], r[3], k)
+            || FFact.draw(key, c, r[2], r[3], k)
+            || FMeter.draw(key, c, r[2], r[3], k)
+            || FSign.draw(key, c, r[2], r[3], k)
+            || FGauge.draw(key, c, r[2], r[3], k);
         if (!ok) Gfx.txt(c, key, 0, r[3] / 2f, k.dp(14f), k.fg, android.graphics.Paint.Align.LEFT, k.mono);
         c.restore();
     }

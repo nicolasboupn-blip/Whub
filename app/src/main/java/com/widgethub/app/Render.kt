@@ -16,25 +16,8 @@ object Render {
     }
 
     /** Demo state so previews in the gallery look alive. */
-    fun demo(key: String): Pair<Int, String> {
-        val today = Logic.today()
-        return when (key) {
-            "counter" -> Pair(7, "")
-            "tally" -> Pair(13, "")
-            "check" -> Pair(3, "")
-            "habit" -> Pair(0, listOf(1, 2, 3, 5, 6, 9, 10, 0).joinToString(",") { (today - it).toString() })
-            "water" -> Pair(5, today.toString())
-            "dice" -> Pair(5, "")
-            "coin" -> Pair(1, "")
-            "eight" -> Pair(5, "")
-            "randnum" -> Pair(42, "")
-            "decide" -> Pair(2, "")
-            "score" -> Pair(0, "7,4")
-            "mood" -> Pair(3, "")
-            "progress" -> Pair(60, "")
-            else -> Pair(0, "")
-        }
-    }
+    fun demo(key: String): Pair<Int, String> =
+        Pair(Demo.n(key), Demo.s(key, System.currentTimeMillis()))
 
     fun draw(ctx: Context, w: Reg.W, s: Style, n: Int, sd: String, wDp: Int, hDp: Int): Bitmap {
         val sc = scaleFor(ctx, wDp, hDp)
