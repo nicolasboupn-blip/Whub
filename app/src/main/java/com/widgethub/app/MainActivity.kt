@@ -32,6 +32,10 @@ class MainActivity : Activity() {
         col.add(Ui.text(this, "Widget Hub", 28f, Ui.TEXT, true))
         col.add(Ui.text(this, "${Reg.ALL.size} widgets. Pick one, tap Add, then long-press it on the home screen to restyle.", 13f, Ui.SUB), 4)
 
+        col.add(Ui.button(this, "Check for updates  (build ${Updater.current(this)})", false) {
+            Updater.check(this, true)
+        }, 12)
+
         // default style (used by new widgets)
         val defaults = Ui.card(this)
         defaults.visibility = View.GONE
@@ -76,6 +80,7 @@ class MainActivity : Activity() {
         col.add(gallery, 10)
 
         setContentView(sv)
+        Updater.check(this, false)
         paintChips()
         fill()
     }
