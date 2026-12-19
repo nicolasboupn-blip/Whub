@@ -14,6 +14,7 @@ import android.widget.Toast
 class MainActivity : Activity() {
     private var cat = 0
     private lateinit var gallery: LinearLayout
+    private lateinit var mine: LinearLayout
     private lateinit var style: Style
     private var chipViews = ArrayList<android.widget.TextView>()
 
@@ -65,6 +66,11 @@ class MainActivity : Activity() {
         hs.addView(row)
         col.add(hs, 14)
 
+        col.add(Ui.section(this, "YOUR WIDGETS (tap to edit)"), 18)
+        mine = LinearLayout(this)
+        mine.orientation = LinearLayout.VERTICAL
+        col.add(mine, 6)
+
         gallery = LinearLayout(this)
         gallery.orientation = LinearLayout.VERTICAL
         col.add(gallery, 10)
@@ -72,6 +78,30 @@ class MainActivity : Activity() {
         setContentView(sv)
         paintChips()
         fill()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (::mine.isInitialized) fillMine()
+    }
+
+    private fun fillMine() {
+        mine.removeAllViews()
+        val mgr = AppWidgetManager.getInstance(this)
+        var count = 0
+        for (w in Reg.ALL) {
+            val ids = try { mgr.getAppWidgetIds(ComponentName(packageName, w.provider())) } catch (e: Exception) { IntArray(0) }
+            for (id in ids) {
+                count++
+                mine.add(Ui.button(this, w.label + "  #" + id, false) {
+                    startActivity(
+                        android.content.Intent(this, ConfigActivity::class.java)
+                            .putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id)
+                    )
+                }, 6)
+            }
+        }
+        if (count == 0) mine.add(Ui.text(this, "None placed yet.", 13f, Ui.SUB), 0)
     }
 
     private fun paintChips() {

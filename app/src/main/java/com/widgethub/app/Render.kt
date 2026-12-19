@@ -57,6 +57,11 @@ object Render {
         k.n = n
         k.sdata = sd
         k.resolve()
+        if (s.bgColor != 0) k.bg = s.bgColor
+        if (s.fgColor != 0) {
+            k.fg = s.fgColor
+            k.dim = (s.fgColor and 0x00FFFFFF) or 0x99000000.toInt()
+        }
         val bmp = Bitmap.createBitmap(pw, ph, Bitmap.Config.ARGB_8888)
         Faces.render(Canvas(bmp), w.key, pw.toFloat(), ph.toFloat(), k)
         return bmp

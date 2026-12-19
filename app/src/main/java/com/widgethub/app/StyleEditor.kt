@@ -16,6 +16,11 @@ object StyleEditor {
         0xFFFF4D00.toInt(), 0xFFFFD400.toInt(), 0xFF00E676.toInt(), 0xFF00B8FF.toInt(),
         0xFF7C4DFF.toInt(), 0xFFFF2D87.toInt(), 0xFFFFFFFF.toInt(), 0xFFB6FF00.toInt()
     )
+    private val FILLS = intArrayOf(
+        0, 0xFF000000.toInt(), 0xFF141414.toInt(), 0xFF2B2B2B.toInt(), 0xFFFFFFFF.toInt(), 0xFFEDEDE8.toInt(),
+        0xFFFF4D00.toInt(), 0xFFFFD400.toInt(), 0xFF00E676.toInt(), 0xFF00B8FF.toInt(), 0xFF3D5AFE.toInt(),
+        0xFF7C4DFF.toInt(), 0xFFFF2D87.toInt(), 0xFFB71C1C.toInt()
+    )
     private val THEMES = listOf("Carbon", "Paper", "Void", "Accent")
     private val FONTS = listOf("Condensed", "Mono", "Heavy", "Serif")
     private val BGS = listOf("Solid", "Outline", "Shadow", "None", "Grid")
@@ -50,7 +55,7 @@ object StyleEditor {
         return sv
     }
 
-    private fun swatches(ctx: Context, sel: Int, pick: (Int) -> Unit): View {
+    private fun swatches(ctx: Context, colors: IntArray, sel: Int, pick: (Int) -> Unit): View {
         val row = LinearLayout(ctx)
         row.orientation = LinearLayout.HORIZONTAL
         val views = ArrayList<View>()
@@ -58,16 +63,17 @@ object StyleEditor {
             for (i in views.indices) {
                 val d = GradientDrawable()
                 d.shape = GradientDrawable.OVAL
-                d.setColor(ACCENTS[i])
-                d.setStroke(ctx.dp(if (ACCENTS[i] == cur) 3 else 1), if (ACCENTS[i] == cur) Color.WHITE else 0x55FFFFFF)
+                d.setColor(if (colors[i] == 0) 0xFF444444.toInt() else colors[i])
+                d.setStroke(ctx.dp(if (colors[i] == cur) 3 else 1), if (colors[i] == cur) Color.WHITE else 0x55FFFFFF)
                 views[i].background = d
             }
         }
-        for (i in ACCENTS.indices) {
-            val v = View(ctx)
+        for (i in colors.indices) {
+            val v = Ui.text(ctx, if (colors[i] == 0) "A" else "", 12f, Ui.TEXT, true)
+            v.gravity = android.view.Gravity.CENTER
             v.setOnClickListener {
-                paint(ACCENTS[i])
-                pick(ACCENTS[i])
+                paint(colors[i])
+                pick(colors[i])
             }
             val lp = LinearLayout.LayoutParams(ctx.dp(32), ctx.dp(32))
             lp.rightMargin = ctx.dp(8)
@@ -117,7 +123,11 @@ object StyleEditor {
         col.add(Ui.section(ctx, "THEME"), 0)
         col.add(chips(ctx, THEMES, s.theme) { s.theme = it; onChange() }, 6)
         col.add(Ui.section(ctx, "ACCENT"), 14)
-        col.add(swatches(ctx, s.accent) { s.accent = it; onChange() }, 6)
+        col.add(swatches(ctx, ACCENTS, s.accent) { s.accent = it; onChange() }, 6)
+        col.add(Ui.section(ctx, "BACKGROUND COLOR (A = from theme)"), 14)
+        col.add(swatches(ctx, FILLS, s.bgColor) { s.bgColor = it; onChange() }, 6)
+        col.add(Ui.section(ctx, "TEXT COLOR (A = from theme)"), 14)
+        col.add(swatches(ctx, FILLS, s.fgColor) { s.fgColor = it; onChange() }, 6)
         col.add(Ui.section(ctx, "FONT"), 14)
         col.add(chips(ctx, FONTS, s.font) { s.font = it; onChange() }, 6)
         col.add(Ui.section(ctx, "BACKGROUND"), 14)

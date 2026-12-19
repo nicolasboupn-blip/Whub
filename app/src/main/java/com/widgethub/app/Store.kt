@@ -14,7 +14,9 @@ data class Style(
     var bgStyle: Int = 0,          // 0 solid, 1 outline, 2 hard shadow, 3 none, 4 grid
     var h24: Boolean = true,
     var text: String = "",
-    var date: Long = 0L
+    var date: Long = 0L,
+    var bgColor: Int = 0,          // 0 = from theme
+    var fgColor: Int = 0           // 0 = from theme
 )
 
 object Store {
@@ -33,7 +35,9 @@ object Store {
             bgStyle = sp.getInt(k + "bg", d.bgStyle),
             h24 = sp.getBoolean(k + "h24", d.h24),
             text = sp.getString(k + "text", "") ?: "",
-            date = sp.getLong(k + "date", 0L)
+            date = sp.getLong(k + "date", 0L),
+            bgColor = sp.getInt(k + "bgc", 0),
+            fgColor = sp.getInt(k + "fgc", 0)
         )
     }
 
@@ -48,6 +52,8 @@ object Store {
         ed.putBoolean(k + "h24", s.h24)
         ed.putString(k + "text", s.text)
         ed.putLong(k + "date", s.date)
+        ed.putInt(k + "bgc", s.bgColor)
+        ed.putInt(k + "fgc", s.fgColor)
     }
 
     fun global(ctx: Context): Style = read(p(ctx), "g_")
