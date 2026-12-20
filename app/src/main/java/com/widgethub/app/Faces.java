@@ -30,7 +30,9 @@ public final class Faces {
             || FGenA.draw(key, c, r[2], r[3], k)
             || FGenB.draw(key, c, r[2], r[3], k)
             || FGenK.draw(key, c, r[2], r[3], k)
-            || FGenT.draw(key, c, r[2], r[3], k);
+            || FGenT.draw(key, c, r[2], r[3], k)
+            || FClock2.draw(key, c, r[2], r[3], k)
+            || FExtra.draw(key, c, r[2], r[3], k);
         if (!ok) Gfx.txt(c, key, 0, r[3] / 2f, k.dp(14f), k.fg, android.graphics.Paint.Align.LEFT, k.mono);
         c.restore();
     }

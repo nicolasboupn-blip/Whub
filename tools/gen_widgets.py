@@ -125,7 +125,8 @@ import sys as _sys
 _sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from widgets2 import TABLE2, CATS2
 from widgets3 import TABLE3, CATS3
-TABLE = TABLE + TABLE2 + TABLE3
+from widgets4 import TABLE4
+TABLE = TABLE + TABLE2 + TABLE3 + TABLE4
 CATS = ["TIME", "DATE", "DEVICE", "TOOLS", "QUICK", "TEXT", "ART"] + CATS2 + CATS3
 
 

@@ -4984,5 +4984,775 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/w_tx30" />
         </receiver>
+        <receiver
+            android:name=".Pcx01"
+            android:exported="true"
+            android:label="@string/l_cx01">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_cx01" />
+        </receiver>
+        <receiver
+            android:name=".Pcx02"
+            android:exported="true"
+            android:label="@string/l_cx02">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_cx02" />
+        </receiver>
+        <receiver
+            android:name=".Pcx03"
+            android:exported="true"
+            android:label="@string/l_cx03">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_cx03" />
+        </receiver>
+        <receiver
+            android:name=".Pcx04"
+            android:exported="true"
+            android:label="@string/l_cx04">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_cx04" />
+        </receiver>
+        <receiver
+            android:name=".Pcx05"
+            android:exported="true"
+            android:label="@string/l_cx05">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_cx05" />
+        </receiver>
+        <receiver
+            android:name=".Pcx06"
+            android:exported="true"
+            android:label="@string/l_cx06">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_cx06" />
+        </receiver>
+        <receiver
+            android:name=".Pcx07"
+            android:exported="true"
+            android:label="@string/l_cx07">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_cx07" />
+        </receiver>
+        <receiver
+            android:name=".Pcx08"
+            android:exported="true"
+            android:label="@string/l_cx08">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_cx08" />
+        </receiver>
+        <receiver
+            android:name=".Pcx09"
+            android:exported="true"
+            android:label="@string/l_cx09">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_cx09" />
+        </receiver>
+        <receiver
+            android:name=".Pcx10"
+            android:exported="true"
+            android:label="@string/l_cx10">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_cx10" />
+        </receiver>
+        <receiver
+            android:name=".Pcx11"
+            android:exported="true"
+            android:label="@string/l_cx11">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_cx11" />
+        </receiver>
+        <receiver
+            android:name=".Pcx12"
+            android:exported="true"
+            android:label="@string/l_cx12">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_cx12" />
+        </receiver>
+        <receiver
+            android:name=".Pcx13"
+            android:exported="true"
+            android:label="@string/l_cx13">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_cx13" />
+        </receiver>
+        <receiver
+            android:name=".Pcx14"
+            android:exported="true"
+            android:label="@string/l_cx14">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_cx14" />
+        </receiver>
+        <receiver
+            android:name=".Pcx15"
+            android:exported="true"
+            android:label="@string/l_cx15">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_cx15" />
+        </receiver>
+        <receiver
+            android:name=".Pcx16"
+            android:exported="true"
+            android:label="@string/l_cx16">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_cx16" />
+        </receiver>
+        <receiver
+            android:name=".Pcx17"
+            android:exported="true"
+            android:label="@string/l_cx17">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_cx17" />
+        </receiver>
+        <receiver
+            android:name=".Pcx18"
+            android:exported="true"
+            android:label="@string/l_cx18">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_cx18" />
+        </receiver>
+        <receiver
+            android:name=".Pcx19"
+            android:exported="true"
+            android:label="@string/l_cx19">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_cx19" />
+        </receiver>
+        <receiver
+            android:name=".Pcx20"
+            android:exported="true"
+            android:label="@string/l_cx20">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_cx20" />
+        </receiver>
+        <receiver
+            android:name=".Pcx21"
+            android:exported="true"
+            android:label="@string/l_cx21">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_cx21" />
+        </receiver>
+        <receiver
+            android:name=".Pcx22"
+            android:exported="true"
+            android:label="@string/l_cx22">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_cx22" />
+        </receiver>
+        <receiver
+            android:name=".Pcx23"
+            android:exported="true"
+            android:label="@string/l_cx23">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_cx23" />
+        </receiver>
+        <receiver
+            android:name=".Pcx24"
+            android:exported="true"
+            android:label="@string/l_cx24">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_cx24" />
+        </receiver>
+        <receiver
+            android:name=".Pcx25"
+            android:exported="true"
+            android:label="@string/l_cx25">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_cx25" />
+        </receiver>
+        <receiver
+            android:name=".Pcx26"
+            android:exported="true"
+            android:label="@string/l_cx26">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_cx26" />
+        </receiver>
+        <receiver
+            android:name=".Pcx27"
+            android:exported="true"
+            android:label="@string/l_cx27">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_cx27" />
+        </receiver>
+        <receiver
+            android:name=".Pcx28"
+            android:exported="true"
+            android:label="@string/l_cx28">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_cx28" />
+        </receiver>
+        <receiver
+            android:name=".Pcx29"
+            android:exported="true"
+            android:label="@string/l_cx29">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_cx29" />
+        </receiver>
+        <receiver
+            android:name=".Pcx30"
+            android:exported="true"
+            android:label="@string/l_cx30">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_cx30" />
+        </receiver>
+        <receiver
+            android:name=".Pcx31"
+            android:exported="true"
+            android:label="@string/l_cx31">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_cx31" />
+        </receiver>
+        <receiver
+            android:name=".Pcx32"
+            android:exported="true"
+            android:label="@string/l_cx32">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_cx32" />
+        </receiver>
+        <receiver
+            android:name=".Pcx33"
+            android:exported="true"
+            android:label="@string/l_cx33">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_cx33" />
+        </receiver>
+        <receiver
+            android:name=".Pcx34"
+            android:exported="true"
+            android:label="@string/l_cx34">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_cx34" />
+        </receiver>
+        <receiver
+            android:name=".Pcx35"
+            android:exported="true"
+            android:label="@string/l_cx35">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_cx35" />
+        </receiver>
+        <receiver
+            android:name=".Pcx36"
+            android:exported="true"
+            android:label="@string/l_cx36">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_cx36" />
+        </receiver>
+        <receiver
+            android:name=".Pcx37"
+            android:exported="true"
+            android:label="@string/l_cx37">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_cx37" />
+        </receiver>
+        <receiver
+            android:name=".Pcx38"
+            android:exported="true"
+            android:label="@string/l_cx38">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_cx38" />
+        </receiver>
+        <receiver
+            android:name=".Pcx39"
+            android:exported="true"
+            android:label="@string/l_cx39">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_cx39" />
+        </receiver>
+        <receiver
+            android:name=".Pcx40"
+            android:exported="true"
+            android:label="@string/l_cx40">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_cx40" />
+        </receiver>
+        <receiver
+            android:name=".Pex01"
+            android:exported="true"
+            android:label="@string/l_ex01">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_ex01" />
+        </receiver>
+        <receiver
+            android:name=".Pex02"
+            android:exported="true"
+            android:label="@string/l_ex02">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_ex02" />
+        </receiver>
+        <receiver
+            android:name=".Pex03"
+            android:exported="true"
+            android:label="@string/l_ex03">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_ex03" />
+        </receiver>
+        <receiver
+            android:name=".Pex04"
+            android:exported="true"
+            android:label="@string/l_ex04">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_ex04" />
+        </receiver>
+        <receiver
+            android:name=".Pex05"
+            android:exported="true"
+            android:label="@string/l_ex05">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_ex05" />
+        </receiver>
+        <receiver
+            android:name=".Pex06"
+            android:exported="true"
+            android:label="@string/l_ex06">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_ex06" />
+        </receiver>
+        <receiver
+            android:name=".Pex07"
+            android:exported="true"
+            android:label="@string/l_ex07">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_ex07" />
+        </receiver>
+        <receiver
+            android:name=".Pex08"
+            android:exported="true"
+            android:label="@string/l_ex08">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_ex08" />
+        </receiver>
+        <receiver
+            android:name=".Pex09"
+            android:exported="true"
+            android:label="@string/l_ex09">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_ex09" />
+        </receiver>
+        <receiver
+            android:name=".Pex10"
+            android:exported="true"
+            android:label="@string/l_ex10">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_ex10" />
+        </receiver>
+        <receiver
+            android:name=".Pex11"
+            android:exported="true"
+            android:label="@string/l_ex11">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_ex11" />
+        </receiver>
+        <receiver
+            android:name=".Pex12"
+            android:exported="true"
+            android:label="@string/l_ex12">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_ex12" />
+        </receiver>
+        <receiver
+            android:name=".Pex13"
+            android:exported="true"
+            android:label="@string/l_ex13">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_ex13" />
+        </receiver>
+        <receiver
+            android:name=".Pex14"
+            android:exported="true"
+            android:label="@string/l_ex14">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_ex14" />
+        </receiver>
+        <receiver
+            android:name=".Pex15"
+            android:exported="true"
+            android:label="@string/l_ex15">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_ex15" />
+        </receiver>
+        <receiver
+            android:name=".Pex16"
+            android:exported="true"
+            android:label="@string/l_ex16">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_ex16" />
+        </receiver>
+        <receiver
+            android:name=".Pex17"
+            android:exported="true"
+            android:label="@string/l_ex17">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_ex17" />
+        </receiver>
+        <receiver
+            android:name=".Pex18"
+            android:exported="true"
+            android:label="@string/l_ex18">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_ex18" />
+        </receiver>
+        <receiver
+            android:name=".Pex19"
+            android:exported="true"
+            android:label="@string/l_ex19">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_ex19" />
+        </receiver>
+        <receiver
+            android:name=".Pex20"
+            android:exported="true"
+            android:label="@string/l_ex20">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_ex20" />
+        </receiver>
+        <receiver
+            android:name=".Pex21"
+            android:exported="true"
+            android:label="@string/l_ex21">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_ex21" />
+        </receiver>
+        <receiver
+            android:name=".Pex22"
+            android:exported="true"
+            android:label="@string/l_ex22">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_ex22" />
+        </receiver>
+        <receiver
+            android:name=".Pex23"
+            android:exported="true"
+            android:label="@string/l_ex23">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_ex23" />
+        </receiver>
+        <receiver
+            android:name=".Pex24"
+            android:exported="true"
+            android:label="@string/l_ex24">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_ex24" />
+        </receiver>
+        <receiver
+            android:name=".Pex25"
+            android:exported="true"
+            android:label="@string/l_ex25">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_ex25" />
+        </receiver>
+        <receiver
+            android:name=".Pex26"
+            android:exported="true"
+            android:label="@string/l_ex26">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_ex26" />
+        </receiver>
+        <receiver
+            android:name=".Pex27"
+            android:exported="true"
+            android:label="@string/l_ex27">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_ex27" />
+        </receiver>
+        <receiver
+            android:name=".Pex28"
+            android:exported="true"
+            android:label="@string/l_ex28">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_ex28" />
+        </receiver>
+        <receiver
+            android:name=".Pex29"
+            android:exported="true"
+            android:label="@string/l_ex29">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_ex29" />
+        </receiver>
+        <receiver
+            android:name=".Pex30"
+            android:exported="true"
+            android:label="@string/l_ex30">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_ex30" />
+        </receiver>
     </application>
 </manifest>
