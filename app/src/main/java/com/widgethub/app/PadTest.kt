@@ -26,6 +26,7 @@ class PadTest(private val ctx: Context) {
     private val summary: TextView
     private val axesBox = LinearLayout(ctx)
     private val grid = GridLayout(ctx)
+    private val raw = RawUsb(ctx)
     private val tiles = LinkedHashMap<Int, Tile>()
     private val axes = LinkedHashMap<Int, AxisRow>()
 
@@ -89,6 +90,8 @@ class PadTest(private val ctx: Context) {
         btns.addView(b1, lp(0))
         btns.addView(b2, lp(8))
         col.add(btns, 10)
+
+        col.add(raw.box, 18)
 
         col.add(Ui.section(ctx, "AXES (green marks = travel you have tested)"), 18)
         axesBox.orientation = LinearLayout.VERTICAL
