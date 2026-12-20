@@ -4,7 +4,10 @@ import android.app.Activity
 import android.appwidget.AppWidgetManager
 import android.content.ComponentName
 import android.os.Bundle
+import android.view.KeyEvent
+import android.view.MotionEvent
 import android.view.View
+import android.widget.FrameLayout
 import android.widget.HorizontalScrollView
 import android.widget.ImageView
 import android.widget.LinearLayout
@@ -17,6 +20,9 @@ class MainActivity : Activity() {
     private lateinit var mine: LinearLayout
     private lateinit var style: Style
     private var chipViews = ArrayList<android.widget.TextView>()
+    private lateinit var pad: PadTest
+    private var tab = 0
+    private val tabViews = ArrayList<android.widget.TextView>()
 
     override fun onCreate(b: Bundle?) {
         super.onCreate(b)
@@ -26,7 +32,7 @@ class MainActivity : Activity() {
         sv.setBackgroundColor(Ui.BG)
         val col = LinearLayout(this)
         col.orientation = LinearLayout.VERTICAL
-        col.setPadding(dp(16), dp(32), dp(16), dp(32))
+        col.setPadding(dp(16), dp(12), dp(16), dp(32))
         sv.addView(col)
 
         col.add(Ui.text(this, "Widget Hub", 28f, Ui.TEXT, true))
@@ -79,7 +85,38 @@ class MainActivity : Activity() {
         gallery.orientation = LinearLayout.VERTICAL
         col.add(gallery, 10)
 
-        setContentView(sv)
+        pad = PadTest(this)
+        val frame = FrameLayout(this)
+        frame.addView(sv)
+        frame.addView(pad.root)
+        pad.root.visibility = View.GONE
+        val bar = LinearLayout(this)
+        bar.orientation = LinearLayout.HORIZONTAL
+        bar.setBackgroundColor(Ui.BG)
+        bar.setPadding(dp(16), dp(30), dp(16), dp(6))
+        val names = arrayOf("WIDGETS", "CONTROLLER TEST")
+        for (i in names.indices) {
+            val t = Ui.text(this, names[i], 13f, Ui.SUB, true)
+            t.setPadding(dp(14), dp(8), dp(14), dp(8))
+            t.setOnClickListener {
+                tab = i
+                sv.visibility = if (i == 0) View.VISIBLE else View.GONE
+                pad.root.visibility = if (i == 1) View.VISIBLE else View.GONE
+                if (i == 1) pad.scan()
+                paintTabs()
+            }
+            val lp = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT)
+            lp.rightMargin = dp(6)
+            bar.addView(t, lp)
+            tabViews.add(t)
+        }
+        val rootCol = LinearLayout(this)
+        rootCol.orientation = LinearLayout.VERTICAL
+        rootCol.setBackgroundColor(Ui.BG)
+        rootCol.addView(bar)
+        rootCol.addView(frame, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f))
+        setContentView(rootCol)
+        paintTabs()
         Updater.check(this, false)
         paintChips()
         fill()
@@ -107,6 +144,24 @@ class MainActivity : Activity() {
             }
         }
         if (count == 0) mine.add(Ui.text(this, "None placed yet.", 13f, Ui.SUB), 0)
+    }
+
+    private fun paintTabs() {
+        for (i in tabViews.indices) {
+            val on = i == tab
+            tabViews[i].background = Ui.round(this, if (on) Ui.ACCENT else Ui.CHIP, 10)
+            tabViews[i].setTextColor(if (on) 0xFFFFFFFF.toInt() else Ui.SUB)
+        }
+    }
+
+    override fun dispatchKeyEvent(e: KeyEvent): Boolean {
+        if (::pad.isInitialized && tab == 1 && pad.onKey(e)) return true
+        return super.dispatchKeyEvent(e)
+    }
+
+    override fun dispatchGenericMotionEvent(e: MotionEvent): Boolean {
+        if (::pad.isInitialized && tab == 1 && pad.onMotion(e)) return true
+        return super.dispatchGenericMotionEvent(e)
     }
 
     private fun paintChips() {
