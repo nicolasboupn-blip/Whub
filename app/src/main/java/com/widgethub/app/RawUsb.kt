@@ -28,8 +28,8 @@ import java.util.concurrent.atomic.AtomicInteger
  */
 class RawUsb(private val ctx: Context) {
     val box = LinearLayout(ctx)
-    private val status: TextView
-    private val hex: TextView
+    private val status: TextView = Ui.text(ctx, "", 12f, Ui.SUB)
+    private val hex: TextView = Ui.text(ctx, "", 11f, Ui.TEXT)
     private val grid = GridLayout(ctx)
     private val listBox = LinearLayout(ctx)
     private val main = Handler(Looper.getMainLooper())
@@ -62,11 +62,9 @@ class RawUsb(private val ctx: Context) {
         box.add(Ui.section(ctx, "RAW USB MODE (use this if buttons are missing above)"))
         box.add(Ui.text(ctx, "Reads the controller directly. Stops the normal input of that device while on. Flip a switch and a tile appears for it.", 12f, Ui.SUB), 4)
         box.add(Ui.button(ctx, "Find USB controllers", false) { find() }, 8)
-        status = Ui.text(ctx, "", 12f, Ui.SUB)
         box.add(status, 6)
         listBox.orientation = LinearLayout.VERTICAL
         box.add(listBox, 4)
-        hex = Ui.text(ctx, "", 11f, Ui.TEXT)
         hex.typeface = Typeface.MONOSPACE
         box.add(hex, 6)
         grid.columnCount = 4
