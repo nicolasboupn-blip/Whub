@@ -25,7 +25,12 @@ public final class Faces {
             || FFact.draw(key, c, r[2], r[3], k)
             || FMeter.draw(key, c, r[2], r[3], k)
             || FSign.draw(key, c, r[2], r[3], k)
-            || FGauge.draw(key, c, r[2], r[3], k);
+            || FGauge.draw(key, c, r[2], r[3], k)
+            || FGenI.draw(key, c, r[2], r[3], k)
+            || FGenA.draw(key, c, r[2], r[3], k)
+            || FGenB.draw(key, c, r[2], r[3], k)
+            || FGenK.draw(key, c, r[2], r[3], k)
+            || FGenT.draw(key, c, r[2], r[3], k);
         if (!ok) Gfx.txt(c, key, 0, r[3] / 2f, k.dp(14f), k.fg, android.graphics.Paint.Align.LEFT, k.mono);
         c.restore();
     }

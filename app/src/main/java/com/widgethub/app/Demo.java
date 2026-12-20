@@ -42,7 +42,12 @@ public final class Demo {
             case "f_goal": return 7;
             case "c_tip": return 18;
             case "c_split": return 4;
-            default: return 0;
+            default: {
+                int i = GenSpec.idx(key, "k");
+                if (i >= 0 && i < GenSpec.COUNTERS.length) return Math.max(1, (Integer) GenSpec.COUNTERS[i][3] * 3 / 4 + (i % 3));
+                if (GenSpec.idx(key, "rn") >= 0) return 4242 + 977 * GenSpec.idx(key, "rn");
+                return 0;
+            }
         }
     }
 
@@ -66,7 +71,18 @@ public final class Demo {
             case "f_stopw": return "R" + (nowMs - 75L * 60000L);
             case "f_timer": return String.valueOf(nowMs + 37L * 60000L);
             case "f_break": return String.valueOf(nowMs - 22L * 60000L);
-            default: return "";
+            default: {
+                if (GenSpec.idx(key, "k") >= 0) return String.valueOf(today);
+                if (GenSpec.idx(key, "hb") >= 0) {
+                    int[] back = {0, 1, 2, 3, 5, 6, 7, 8, 9, 11, 12, 15, 16, 17, 20};
+                    StringBuilder sb = new StringBuilder();
+                    for (int i = 0; i < back.length; i++) { if (i > 0) sb.append(','); sb.append(today - back[i]); }
+                    return sb.toString();
+                }
+                int t = GenSpec.idx(key, "tm");
+                if (t >= 0) return String.valueOf(nowMs + (GenSpec.TIMER_MIN[t] * 60000L * 2L / 3L));
+                return "";
+            }
         }
     }
 }

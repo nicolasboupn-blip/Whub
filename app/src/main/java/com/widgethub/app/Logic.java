@@ -25,6 +25,7 @@ public final class Logic {
     /** code 0 = left / first action, code 1 = right / second action. */
     public static void apply(String key, int code, St st, String text) {
         if (LogicPlus.apply(key, code, st, text)) return;
+        if (LogicGen.apply(key, code, st, text)) return;
         Random r = new Random();
         if (key.equals("counter") || key.equals("tally")) {
             st.n += code == 1 ? 1 : -1;
