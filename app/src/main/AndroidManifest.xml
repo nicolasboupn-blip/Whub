@@ -5754,5 +5754,1589 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/w_ex30" />
         </receiver>
+        <receiver
+            android:name=".Plt001"
+            android:exported="true"
+            android:label="@string/l_lt001">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt001" />
+        </receiver>
+        <receiver
+            android:name=".Plt002"
+            android:exported="true"
+            android:label="@string/l_lt002">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt002" />
+        </receiver>
+        <receiver
+            android:name=".Plt003"
+            android:exported="true"
+            android:label="@string/l_lt003">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt003" />
+        </receiver>
+        <receiver
+            android:name=".Plt004"
+            android:exported="true"
+            android:label="@string/l_lt004">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt004" />
+        </receiver>
+        <receiver
+            android:name=".Plt005"
+            android:exported="true"
+            android:label="@string/l_lt005">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt005" />
+        </receiver>
+        <receiver
+            android:name=".Plt006"
+            android:exported="true"
+            android:label="@string/l_lt006">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt006" />
+        </receiver>
+        <receiver
+            android:name=".Plt007"
+            android:exported="true"
+            android:label="@string/l_lt007">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt007" />
+        </receiver>
+        <receiver
+            android:name=".Plt008"
+            android:exported="true"
+            android:label="@string/l_lt008">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt008" />
+        </receiver>
+        <receiver
+            android:name=".Plt009"
+            android:exported="true"
+            android:label="@string/l_lt009">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt009" />
+        </receiver>
+        <receiver
+            android:name=".Plt010"
+            android:exported="true"
+            android:label="@string/l_lt010">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt010" />
+        </receiver>
+        <receiver
+            android:name=".Plt011"
+            android:exported="true"
+            android:label="@string/l_lt011">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt011" />
+        </receiver>
+        <receiver
+            android:name=".Plt012"
+            android:exported="true"
+            android:label="@string/l_lt012">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt012" />
+        </receiver>
+        <receiver
+            android:name=".Plt013"
+            android:exported="true"
+            android:label="@string/l_lt013">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt013" />
+        </receiver>
+        <receiver
+            android:name=".Plt014"
+            android:exported="true"
+            android:label="@string/l_lt014">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt014" />
+        </receiver>
+        <receiver
+            android:name=".Plt015"
+            android:exported="true"
+            android:label="@string/l_lt015">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt015" />
+        </receiver>
+        <receiver
+            android:name=".Plt016"
+            android:exported="true"
+            android:label="@string/l_lt016">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt016" />
+        </receiver>
+        <receiver
+            android:name=".Plt017"
+            android:exported="true"
+            android:label="@string/l_lt017">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt017" />
+        </receiver>
+        <receiver
+            android:name=".Plt018"
+            android:exported="true"
+            android:label="@string/l_lt018">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt018" />
+        </receiver>
+        <receiver
+            android:name=".Plt019"
+            android:exported="true"
+            android:label="@string/l_lt019">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt019" />
+        </receiver>
+        <receiver
+            android:name=".Plt020"
+            android:exported="true"
+            android:label="@string/l_lt020">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt020" />
+        </receiver>
+        <receiver
+            android:name=".Plt021"
+            android:exported="true"
+            android:label="@string/l_lt021">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt021" />
+        </receiver>
+        <receiver
+            android:name=".Plt022"
+            android:exported="true"
+            android:label="@string/l_lt022">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt022" />
+        </receiver>
+        <receiver
+            android:name=".Plt023"
+            android:exported="true"
+            android:label="@string/l_lt023">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt023" />
+        </receiver>
+        <receiver
+            android:name=".Plt024"
+            android:exported="true"
+            android:label="@string/l_lt024">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt024" />
+        </receiver>
+        <receiver
+            android:name=".Plt025"
+            android:exported="true"
+            android:label="@string/l_lt025">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt025" />
+        </receiver>
+        <receiver
+            android:name=".Plt026"
+            android:exported="true"
+            android:label="@string/l_lt026">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt026" />
+        </receiver>
+        <receiver
+            android:name=".Plt027"
+            android:exported="true"
+            android:label="@string/l_lt027">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt027" />
+        </receiver>
+        <receiver
+            android:name=".Plt028"
+            android:exported="true"
+            android:label="@string/l_lt028">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt028" />
+        </receiver>
+        <receiver
+            android:name=".Plt029"
+            android:exported="true"
+            android:label="@string/l_lt029">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt029" />
+        </receiver>
+        <receiver
+            android:name=".Plt030"
+            android:exported="true"
+            android:label="@string/l_lt030">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt030" />
+        </receiver>
+        <receiver
+            android:name=".Plt031"
+            android:exported="true"
+            android:label="@string/l_lt031">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt031" />
+        </receiver>
+        <receiver
+            android:name=".Plt032"
+            android:exported="true"
+            android:label="@string/l_lt032">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt032" />
+        </receiver>
+        <receiver
+            android:name=".Plt033"
+            android:exported="true"
+            android:label="@string/l_lt033">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt033" />
+        </receiver>
+        <receiver
+            android:name=".Plt034"
+            android:exported="true"
+            android:label="@string/l_lt034">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt034" />
+        </receiver>
+        <receiver
+            android:name=".Plt035"
+            android:exported="true"
+            android:label="@string/l_lt035">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt035" />
+        </receiver>
+        <receiver
+            android:name=".Plt036"
+            android:exported="true"
+            android:label="@string/l_lt036">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt036" />
+        </receiver>
+        <receiver
+            android:name=".Plt037"
+            android:exported="true"
+            android:label="@string/l_lt037">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt037" />
+        </receiver>
+        <receiver
+            android:name=".Plt038"
+            android:exported="true"
+            android:label="@string/l_lt038">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt038" />
+        </receiver>
+        <receiver
+            android:name=".Plt039"
+            android:exported="true"
+            android:label="@string/l_lt039">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt039" />
+        </receiver>
+        <receiver
+            android:name=".Plt040"
+            android:exported="true"
+            android:label="@string/l_lt040">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt040" />
+        </receiver>
+        <receiver
+            android:name=".Plt041"
+            android:exported="true"
+            android:label="@string/l_lt041">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt041" />
+        </receiver>
+        <receiver
+            android:name=".Plt042"
+            android:exported="true"
+            android:label="@string/l_lt042">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt042" />
+        </receiver>
+        <receiver
+            android:name=".Plt043"
+            android:exported="true"
+            android:label="@string/l_lt043">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt043" />
+        </receiver>
+        <receiver
+            android:name=".Plt044"
+            android:exported="true"
+            android:label="@string/l_lt044">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt044" />
+        </receiver>
+        <receiver
+            android:name=".Plt045"
+            android:exported="true"
+            android:label="@string/l_lt045">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt045" />
+        </receiver>
+        <receiver
+            android:name=".Plt046"
+            android:exported="true"
+            android:label="@string/l_lt046">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt046" />
+        </receiver>
+        <receiver
+            android:name=".Plt047"
+            android:exported="true"
+            android:label="@string/l_lt047">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt047" />
+        </receiver>
+        <receiver
+            android:name=".Plt048"
+            android:exported="true"
+            android:label="@string/l_lt048">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt048" />
+        </receiver>
+        <receiver
+            android:name=".Plt049"
+            android:exported="true"
+            android:label="@string/l_lt049">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt049" />
+        </receiver>
+        <receiver
+            android:name=".Plt050"
+            android:exported="true"
+            android:label="@string/l_lt050">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt050" />
+        </receiver>
+        <receiver
+            android:name=".Plt051"
+            android:exported="true"
+            android:label="@string/l_lt051">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt051" />
+        </receiver>
+        <receiver
+            android:name=".Plt052"
+            android:exported="true"
+            android:label="@string/l_lt052">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt052" />
+        </receiver>
+        <receiver
+            android:name=".Plt053"
+            android:exported="true"
+            android:label="@string/l_lt053">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt053" />
+        </receiver>
+        <receiver
+            android:name=".Plt054"
+            android:exported="true"
+            android:label="@string/l_lt054">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt054" />
+        </receiver>
+        <receiver
+            android:name=".Plt055"
+            android:exported="true"
+            android:label="@string/l_lt055">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt055" />
+        </receiver>
+        <receiver
+            android:name=".Plt056"
+            android:exported="true"
+            android:label="@string/l_lt056">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt056" />
+        </receiver>
+        <receiver
+            android:name=".Plt057"
+            android:exported="true"
+            android:label="@string/l_lt057">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt057" />
+        </receiver>
+        <receiver
+            android:name=".Plt058"
+            android:exported="true"
+            android:label="@string/l_lt058">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt058" />
+        </receiver>
+        <receiver
+            android:name=".Plt059"
+            android:exported="true"
+            android:label="@string/l_lt059">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt059" />
+        </receiver>
+        <receiver
+            android:name=".Plt060"
+            android:exported="true"
+            android:label="@string/l_lt060">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt060" />
+        </receiver>
+        <receiver
+            android:name=".Plt061"
+            android:exported="true"
+            android:label="@string/l_lt061">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt061" />
+        </receiver>
+        <receiver
+            android:name=".Plt062"
+            android:exported="true"
+            android:label="@string/l_lt062">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt062" />
+        </receiver>
+        <receiver
+            android:name=".Plt063"
+            android:exported="true"
+            android:label="@string/l_lt063">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt063" />
+        </receiver>
+        <receiver
+            android:name=".Plt064"
+            android:exported="true"
+            android:label="@string/l_lt064">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt064" />
+        </receiver>
+        <receiver
+            android:name=".Plt065"
+            android:exported="true"
+            android:label="@string/l_lt065">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt065" />
+        </receiver>
+        <receiver
+            android:name=".Plt066"
+            android:exported="true"
+            android:label="@string/l_lt066">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt066" />
+        </receiver>
+        <receiver
+            android:name=".Plt067"
+            android:exported="true"
+            android:label="@string/l_lt067">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt067" />
+        </receiver>
+        <receiver
+            android:name=".Plt068"
+            android:exported="true"
+            android:label="@string/l_lt068">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt068" />
+        </receiver>
+        <receiver
+            android:name=".Plt069"
+            android:exported="true"
+            android:label="@string/l_lt069">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt069" />
+        </receiver>
+        <receiver
+            android:name=".Plt070"
+            android:exported="true"
+            android:label="@string/l_lt070">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt070" />
+        </receiver>
+        <receiver
+            android:name=".Plt071"
+            android:exported="true"
+            android:label="@string/l_lt071">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt071" />
+        </receiver>
+        <receiver
+            android:name=".Plt072"
+            android:exported="true"
+            android:label="@string/l_lt072">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt072" />
+        </receiver>
+        <receiver
+            android:name=".Plt073"
+            android:exported="true"
+            android:label="@string/l_lt073">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt073" />
+        </receiver>
+        <receiver
+            android:name=".Plt074"
+            android:exported="true"
+            android:label="@string/l_lt074">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt074" />
+        </receiver>
+        <receiver
+            android:name=".Plt075"
+            android:exported="true"
+            android:label="@string/l_lt075">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt075" />
+        </receiver>
+        <receiver
+            android:name=".Plt076"
+            android:exported="true"
+            android:label="@string/l_lt076">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt076" />
+        </receiver>
+        <receiver
+            android:name=".Plt077"
+            android:exported="true"
+            android:label="@string/l_lt077">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt077" />
+        </receiver>
+        <receiver
+            android:name=".Plt078"
+            android:exported="true"
+            android:label="@string/l_lt078">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt078" />
+        </receiver>
+        <receiver
+            android:name=".Plt079"
+            android:exported="true"
+            android:label="@string/l_lt079">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt079" />
+        </receiver>
+        <receiver
+            android:name=".Plt080"
+            android:exported="true"
+            android:label="@string/l_lt080">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt080" />
+        </receiver>
+        <receiver
+            android:name=".Plt081"
+            android:exported="true"
+            android:label="@string/l_lt081">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt081" />
+        </receiver>
+        <receiver
+            android:name=".Plt082"
+            android:exported="true"
+            android:label="@string/l_lt082">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt082" />
+        </receiver>
+        <receiver
+            android:name=".Plt083"
+            android:exported="true"
+            android:label="@string/l_lt083">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt083" />
+        </receiver>
+        <receiver
+            android:name=".Plt084"
+            android:exported="true"
+            android:label="@string/l_lt084">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt084" />
+        </receiver>
+        <receiver
+            android:name=".Plt085"
+            android:exported="true"
+            android:label="@string/l_lt085">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt085" />
+        </receiver>
+        <receiver
+            android:name=".Plt086"
+            android:exported="true"
+            android:label="@string/l_lt086">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt086" />
+        </receiver>
+        <receiver
+            android:name=".Plt087"
+            android:exported="true"
+            android:label="@string/l_lt087">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt087" />
+        </receiver>
+        <receiver
+            android:name=".Plt088"
+            android:exported="true"
+            android:label="@string/l_lt088">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt088" />
+        </receiver>
+        <receiver
+            android:name=".Plt089"
+            android:exported="true"
+            android:label="@string/l_lt089">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt089" />
+        </receiver>
+        <receiver
+            android:name=".Plt090"
+            android:exported="true"
+            android:label="@string/l_lt090">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt090" />
+        </receiver>
+        <receiver
+            android:name=".Plt091"
+            android:exported="true"
+            android:label="@string/l_lt091">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt091" />
+        </receiver>
+        <receiver
+            android:name=".Plt092"
+            android:exported="true"
+            android:label="@string/l_lt092">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt092" />
+        </receiver>
+        <receiver
+            android:name=".Plt093"
+            android:exported="true"
+            android:label="@string/l_lt093">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt093" />
+        </receiver>
+        <receiver
+            android:name=".Plt094"
+            android:exported="true"
+            android:label="@string/l_lt094">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt094" />
+        </receiver>
+        <receiver
+            android:name=".Plt095"
+            android:exported="true"
+            android:label="@string/l_lt095">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt095" />
+        </receiver>
+        <receiver
+            android:name=".Plt096"
+            android:exported="true"
+            android:label="@string/l_lt096">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt096" />
+        </receiver>
+        <receiver
+            android:name=".Plt097"
+            android:exported="true"
+            android:label="@string/l_lt097">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt097" />
+        </receiver>
+        <receiver
+            android:name=".Plt098"
+            android:exported="true"
+            android:label="@string/l_lt098">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt098" />
+        </receiver>
+        <receiver
+            android:name=".Plt099"
+            android:exported="true"
+            android:label="@string/l_lt099">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt099" />
+        </receiver>
+        <receiver
+            android:name=".Plt100"
+            android:exported="true"
+            android:label="@string/l_lt100">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt100" />
+        </receiver>
+        <receiver
+            android:name=".Plt101"
+            android:exported="true"
+            android:label="@string/l_lt101">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt101" />
+        </receiver>
+        <receiver
+            android:name=".Plt102"
+            android:exported="true"
+            android:label="@string/l_lt102">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt102" />
+        </receiver>
+        <receiver
+            android:name=".Plt103"
+            android:exported="true"
+            android:label="@string/l_lt103">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt103" />
+        </receiver>
+        <receiver
+            android:name=".Plt104"
+            android:exported="true"
+            android:label="@string/l_lt104">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt104" />
+        </receiver>
+        <receiver
+            android:name=".Plt105"
+            android:exported="true"
+            android:label="@string/l_lt105">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt105" />
+        </receiver>
+        <receiver
+            android:name=".Plt106"
+            android:exported="true"
+            android:label="@string/l_lt106">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt106" />
+        </receiver>
+        <receiver
+            android:name=".Plt107"
+            android:exported="true"
+            android:label="@string/l_lt107">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt107" />
+        </receiver>
+        <receiver
+            android:name=".Plt108"
+            android:exported="true"
+            android:label="@string/l_lt108">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt108" />
+        </receiver>
+        <receiver
+            android:name=".Plt109"
+            android:exported="true"
+            android:label="@string/l_lt109">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt109" />
+        </receiver>
+        <receiver
+            android:name=".Plt110"
+            android:exported="true"
+            android:label="@string/l_lt110">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt110" />
+        </receiver>
+        <receiver
+            android:name=".Plt111"
+            android:exported="true"
+            android:label="@string/l_lt111">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt111" />
+        </receiver>
+        <receiver
+            android:name=".Plt112"
+            android:exported="true"
+            android:label="@string/l_lt112">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt112" />
+        </receiver>
+        <receiver
+            android:name=".Plt113"
+            android:exported="true"
+            android:label="@string/l_lt113">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt113" />
+        </receiver>
+        <receiver
+            android:name=".Plt114"
+            android:exported="true"
+            android:label="@string/l_lt114">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt114" />
+        </receiver>
+        <receiver
+            android:name=".Plt115"
+            android:exported="true"
+            android:label="@string/l_lt115">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt115" />
+        </receiver>
+        <receiver
+            android:name=".Plt116"
+            android:exported="true"
+            android:label="@string/l_lt116">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt116" />
+        </receiver>
+        <receiver
+            android:name=".Plt117"
+            android:exported="true"
+            android:label="@string/l_lt117">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt117" />
+        </receiver>
+        <receiver
+            android:name=".Plt118"
+            android:exported="true"
+            android:label="@string/l_lt118">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt118" />
+        </receiver>
+        <receiver
+            android:name=".Plt119"
+            android:exported="true"
+            android:label="@string/l_lt119">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt119" />
+        </receiver>
+        <receiver
+            android:name=".Plt120"
+            android:exported="true"
+            android:label="@string/l_lt120">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt120" />
+        </receiver>
+        <receiver
+            android:name=".Plt121"
+            android:exported="true"
+            android:label="@string/l_lt121">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt121" />
+        </receiver>
+        <receiver
+            android:name=".Plt122"
+            android:exported="true"
+            android:label="@string/l_lt122">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt122" />
+        </receiver>
+        <receiver
+            android:name=".Plt123"
+            android:exported="true"
+            android:label="@string/l_lt123">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt123" />
+        </receiver>
+        <receiver
+            android:name=".Plt124"
+            android:exported="true"
+            android:label="@string/l_lt124">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt124" />
+        </receiver>
+        <receiver
+            android:name=".Plt125"
+            android:exported="true"
+            android:label="@string/l_lt125">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt125" />
+        </receiver>
+        <receiver
+            android:name=".Plt126"
+            android:exported="true"
+            android:label="@string/l_lt126">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt126" />
+        </receiver>
+        <receiver
+            android:name=".Plt127"
+            android:exported="true"
+            android:label="@string/l_lt127">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt127" />
+        </receiver>
+        <receiver
+            android:name=".Plt128"
+            android:exported="true"
+            android:label="@string/l_lt128">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt128" />
+        </receiver>
+        <receiver
+            android:name=".Plt129"
+            android:exported="true"
+            android:label="@string/l_lt129">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt129" />
+        </receiver>
+        <receiver
+            android:name=".Plt130"
+            android:exported="true"
+            android:label="@string/l_lt130">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt130" />
+        </receiver>
+        <receiver
+            android:name=".Plt131"
+            android:exported="true"
+            android:label="@string/l_lt131">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt131" />
+        </receiver>
+        <receiver
+            android:name=".Plt132"
+            android:exported="true"
+            android:label="@string/l_lt132">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt132" />
+        </receiver>
+        <receiver
+            android:name=".Plt133"
+            android:exported="true"
+            android:label="@string/l_lt133">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt133" />
+        </receiver>
+        <receiver
+            android:name=".Plt134"
+            android:exported="true"
+            android:label="@string/l_lt134">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt134" />
+        </receiver>
+        <receiver
+            android:name=".Plt135"
+            android:exported="true"
+            android:label="@string/l_lt135">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt135" />
+        </receiver>
+        <receiver
+            android:name=".Plt136"
+            android:exported="true"
+            android:label="@string/l_lt136">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt136" />
+        </receiver>
+        <receiver
+            android:name=".Plt137"
+            android:exported="true"
+            android:label="@string/l_lt137">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt137" />
+        </receiver>
+        <receiver
+            android:name=".Plt138"
+            android:exported="true"
+            android:label="@string/l_lt138">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt138" />
+        </receiver>
+        <receiver
+            android:name=".Plt139"
+            android:exported="true"
+            android:label="@string/l_lt139">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt139" />
+        </receiver>
+        <receiver
+            android:name=".Plt140"
+            android:exported="true"
+            android:label="@string/l_lt140">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt140" />
+        </receiver>
+        <receiver
+            android:name=".Plt141"
+            android:exported="true"
+            android:label="@string/l_lt141">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt141" />
+        </receiver>
+        <receiver
+            android:name=".Plt142"
+            android:exported="true"
+            android:label="@string/l_lt142">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt142" />
+        </receiver>
+        <receiver
+            android:name=".Plt143"
+            android:exported="true"
+            android:label="@string/l_lt143">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt143" />
+        </receiver>
+        <receiver
+            android:name=".Plt144"
+            android:exported="true"
+            android:label="@string/l_lt144">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_lt144" />
+        </receiver>
     </application>
 </manifest>
