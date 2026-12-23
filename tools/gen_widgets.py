@@ -8,6 +8,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 APP = os.path.join(ROOT, "app", "src", "main")
 PKG = "com.widgethub.app"
 
+# zmode: 6-12 are music modes (see Zones.kt)
 # zmode: 0 tap opens app, 1 left/right halves, 2 eight tiles, 3 four columns, 4 whole widget is one launcher, 5 tap anywhere
 # needs bits: 1 text, 2 date, 4 has state (reset button)
 # (key, label, cat, cells w, cells h, live, zmode, needs, default text)
@@ -128,8 +129,9 @@ from widgets3 import TABLE3, CATS3
 from widgets4 import TABLE4
 from widgets5 import TABLE5
 from widgets6 import TABLE6
-TABLE = TABLE + TABLE2 + TABLE3 + TABLE4 + TABLE5 + TABLE6
-CATS = ["TIME", "DATE", "DEVICE", "TOOLS", "QUICK", "TEXT", "ART"] + CATS2 + CATS3 + ['LIGHTS', 'SCHOOL']
+from widgets7 import TABLE7
+TABLE = TABLE + TABLE2 + TABLE3 + TABLE4 + TABLE5 + TABLE6 + TABLE7
+CATS = ["TIME", "DATE", "DEVICE", "TOOLS", "QUICK", "TEXT", "ART"] + CATS2 + CATS3 + ['LIGHTS', 'SCHOOL', 'MUSIC']
 
 
 def jstr(s):
@@ -262,6 +264,13 @@ public final class Reg {
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.INTERNET" />
 
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+    </queries>
+
     <application
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
@@ -285,6 +294,17 @@ public final class Reg {
                 <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
             </intent-filter>
         </activity>
+
+        <!-- Reads the active media session for the music widgets (user must grant notification access) -->
+        <service
+            android:name=".MediaListener"
+            android:exported="true"
+            android:label="Widget Hub music"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
 
         <!-- Handles widget taps (counters, dice, ...) and the minute tick for live widgets -->
         <receiver

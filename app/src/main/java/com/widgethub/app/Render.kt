@@ -45,6 +45,7 @@ object Render {
             k.fg = s.fgColor
             k.dim = (s.fgColor and 0x00FFFFFF) or 0x99000000.toInt()
         }
+        if (w.cat == "MUSIC" && !Music.demo) MusicStore.ensure(ctx)
         val bmp = Bitmap.createBitmap(pw, ph, Bitmap.Config.ARGB_8888)
         Faces.render(Canvas(bmp), w.key, pw.toFloat(), ph.toFloat(), k)
         return bmp
@@ -52,7 +53,12 @@ object Render {
 
     fun preview(ctx: Context, w: Reg.W, s: Style): Bitmap {
         val d = demo(w.key)
-        return draw(ctx, w, s, d.first, d.second, w.defW(), w.defH())
+        Music.demo = true
+        try {
+            return draw(ctx, w, s, d.first, d.second, w.defW(), w.defH())
+        } finally {
+            Music.demo = false
+        }
     }
 
     fun build(ctx: Context, w: Reg.W, id: Int, wDp: Int, hDp: Int): RemoteViews {
@@ -88,6 +94,10 @@ object Render {
 
     fun updateAll(ctx: Context) {
         for (w in Reg.ALL) for (id in idsOf(ctx, w)) update(ctx, id)
+    }
+
+    fun updateMusic(ctx: Context) {
+        for (w in Reg.ALL) if (w.cat == "MUSIC") for (id in idsOf(ctx, w)) update(ctx, id)
     }
 
     fun updateLive(ctx: Context) {

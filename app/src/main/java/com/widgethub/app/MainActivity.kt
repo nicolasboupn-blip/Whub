@@ -3,6 +3,10 @@ package com.widgethub.app
 import android.app.Activity
 import android.appwidget.AppWidgetManager
 import android.content.ComponentName
+import android.content.Intent
+import android.provider.Settings
+import android.service.notification.NotificationListenerService
+import android.widget.TextView
 import android.os.Bundle
 import android.view.KeyEvent
 import android.view.MotionEvent
@@ -23,6 +27,7 @@ class MainActivity : Activity() {
     private lateinit var pad: PadTest
     private var tab = 0
     private val tabViews = ArrayList<android.widget.TextView>()
+    private lateinit var musicStatus: TextView
 
     override fun onCreate(b: Bundle?) {
         super.onCreate(b)
@@ -41,6 +46,17 @@ class MainActivity : Activity() {
         col.add(Ui.button(this, "Check for updates  (build ${Updater.current(this)})", false) {
             Updater.check(this, true)
         }, 12)
+
+        // music access (needed for title and cover art; the buttons work without it)
+        val music = Ui.card(this)
+        music.addView(Ui.section(this, "MUSIC WIDGETS"))
+        musicStatus = Ui.text(this, "", 13f, Ui.TEXT)
+        music.add(musicStatus, 6)
+        music.add(Ui.text(this, "Play, pause, skip and volume always work. For the song title and cover art, give Widget Hub notification access. If the switch is greyed out: phone Settings, Apps, Widget Hub, three dots, Allow restricted settings.", 12f, Ui.SUB), 6)
+        music.add(Ui.button(this, "Open music access settings", false) {
+            try { startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)) } catch (e: Exception) {}
+        }, 10)
+        col.add(music, 12)
 
         // default style (used by new widgets)
         val defaults = Ui.card(this)
@@ -122,8 +138,20 @@ class MainActivity : Activity() {
         fill()
     }
 
+    private fun musicOn(): Boolean {
+        val s = Settings.Secure.getString(contentResolver, "enabled_notification_listeners") ?: return false
+        return s.contains(packageName)
+    }
+
     override fun onResume() {
         super.onResume()
+        if (::musicStatus.isInitialized) {
+            val on = musicOn()
+            musicStatus.text = if (on) "Music access: ON" else "Music access: OFF (buttons work, titles and covers need it)"
+            if (on) {
+                try { NotificationListenerService.requestRebind(ComponentName(this, MediaListener::class.java)) } catch (e: Exception) {}
+            }
+        }
         if (::mine.isInitialized) fillMine()
     }
 

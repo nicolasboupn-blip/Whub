@@ -39,6 +39,20 @@ object Zones {
             3 -> for (z in 0..7) rv.setOnClickPendingIntent(Z[z], act(ctx, Quick.intent(w.key, z % 4), base + z))
             4 -> rv.setOnClickPendingIntent(R.id.w_root, act(ctx, Quick.intent(w.key, 0), base + 8))
             5 -> rv.setOnClickPendingIntent(R.id.w_root, zone(ctx, id, 0, base + 8))
+            6 -> { // music: top row opens the player, bottom row is prev / play / play / next
+                val launchIntent = MusicCtl.launch(ctx)
+                for (z in 0..3) rv.setOnClickPendingIntent(Z[z], act(ctx, launchIntent, base + z))
+                val codes = intArrayOf(0, 1, 1, 2)
+                for (z in 4..7) rv.setOnClickPendingIntent(Z[z], zone(ctx, id, codes[z - 4], base + z))
+            }
+            7 -> { // music: full height columns prev / play / play / next
+                val codes = intArrayOf(0, 1, 1, 2)
+                for (z in 0..7) rv.setOnClickPendingIntent(Z[z], zone(ctx, id, codes[z % 4], base + z))
+            }
+            8 -> rv.setOnClickPendingIntent(R.id.w_root, zone(ctx, id, 1, base + 8))
+            9 -> for (z in 0..7) rv.setOnClickPendingIntent(Z[z], zone(ctx, id, if (z % 4 < 2) 5 else 4, base + z))
+            11 -> rv.setOnClickPendingIntent(R.id.w_root, zone(ctx, id, 2, base + 8))
+            12 -> rv.setOnClickPendingIntent(R.id.w_root, zone(ctx, id, 0, base + 8))
             else -> rv.setOnClickPendingIntent(R.id.w_root, act(ctx, null, base + 8))
         }
     }

@@ -19,7 +19,7 @@ public final class Reg {
         public String provider() { return "com.widgethub.app.P" + key; }
     }
 
-    public static final String[] CATS = {"TIME", "DATE", "DEVICE", "TOOLS", "QUICK", "TEXT", "ART", "GAMES", "HEALTH", "FOCUS", "WORLD", "CALC", "CYCLES", "FACTS", "METERS", "SIGNS", "GAUGES", "COUNTERS", "HABITS", "RANDOM", "TIMERS", "GENART", "CALENDAR", "KNOWLEDGE", "SYSTEM", "TYPE", "LIGHTS", "SCHOOL"};
+    public static final String[] CATS = {"TIME", "DATE", "DEVICE", "TOOLS", "QUICK", "TEXT", "ART", "GAMES", "HEALTH", "FOCUS", "WORLD", "CALC", "CYCLES", "FACTS", "METERS", "SIGNS", "GAUGES", "COUNTERS", "HABITS", "RANDOM", "TIMERS", "GENART", "CALENDAR", "KNOWLEDGE", "SYSTEM", "TYPE", "LIGHTS", "SCHOOL", "MUSIC"};
 
     public static final W[] ALL = {
         new W("block", "Block Clock", "TIME", 4, 2, 1, 0, 0, ""),
@@ -705,7 +705,47 @@ public final class Reg {
         new W("sc17", "Lessons Per Day", "SCHOOL", 4, 2, 1, 0, 0, ""),
         new W("sc18", "School Clock", "SCHOOL", 2, 2, 1, 0, 0, ""),
         new W("sc19", "Room Now", "SCHOOL", 2, 2, 1, 0, 0, ""),
-        new W("sc20", "Teacher Now", "SCHOOL", 2, 2, 1, 0, 0, "")
+        new W("sc20", "Teacher Now", "SCHOOL", 2, 2, 1, 0, 0, ""),
+        new W("mu01", "Transport Bar", "MUSIC", 4, 1, 1, 7, 0, ""),
+        new W("mu02", "Mini Controls", "MUSIC", 2, 1, 1, 7, 0, ""),
+        new W("mu03", "Play Ring", "MUSIC", 2, 2, 1, 8, 0, ""),
+        new W("mu04", "Play Pill", "MUSIC", 2, 1, 1, 8, 0, ""),
+        new W("mu05", "Skip Pad", "MUSIC", 2, 2, 1, 7, 0, ""),
+        new W("mu06", "Triple Buttons", "MUSIC", 4, 1, 1, 7, 0, ""),
+        new W("mu07", "Next Track", "MUSIC", 2, 1, 1, 11, 0, ""),
+        new W("mu08", "Previous Track", "MUSIC", 2, 1, 1, 12, 0, ""),
+        new W("mu09", "Volume Stepper", "MUSIC", 4, 1, 1, 9, 0, ""),
+        new W("mu10", "Volume Knob", "MUSIC", 2, 2, 1, 9, 0, ""),
+        new W("mu11", "Now Playing", "MUSIC", 4, 2, 1, 6, 0, ""),
+        new W("mu12", "Vinyl", "MUSIC", 4, 2, 1, 6, 0, ""),
+        new W("mu13", "Glow", "MUSIC", 4, 2, 1, 6, 0, ""),
+        new W("mu14", "Big Type", "MUSIC", 4, 2, 1, 6, 0, ""),
+        new W("mu15", "Cover Fill", "MUSIC", 4, 2, 1, 6, 0, ""),
+        new W("mu16", "Equalizer", "MUSIC", 4, 2, 1, 6, 0, ""),
+        new W("mu17", "Cassette", "MUSIC", 4, 2, 1, 6, 0, ""),
+        new W("mu18", "Retro LCD", "MUSIC", 4, 2, 1, 6, 0, ""),
+        new W("mu19", "Neon", "MUSIC", 4, 2, 1, 6, 0, ""),
+        new W("mu20", "Art Ring", "MUSIC", 4, 2, 1, 6, 0, ""),
+        new W("mu21", "Receipt", "MUSIC", 4, 2, 1, 6, 0, ""),
+        new W("mu22", "Color Block", "MUSIC", 4, 2, 1, 6, 0, ""),
+        new W("mu23", "Big Time", "MUSIC", 4, 2, 1, 6, 0, ""),
+        new W("mu24", "Console", "MUSIC", 4, 2, 1, 6, 0, ""),
+        new W("mu25", "Waveform", "MUSIC", 4, 2, 1, 8, 0, ""),
+        new W("mu26", "Cover Tile", "MUSIC", 2, 2, 1, 6, 0, ""),
+        new W("mu27", "Round Record", "MUSIC", 2, 2, 1, 8, 0, ""),
+        new W("mu28", "Title Card", "MUSIC", 2, 2, 1, 6, 0, ""),
+        new W("mu29", "Mini Player", "MUSIC", 2, 2, 1, 6, 0, ""),
+        new W("mu30", "Ring Time", "MUSIC", 2, 2, 1, 8, 0, ""),
+        new W("mu31", "Gradient Tile", "MUSIC", 2, 2, 1, 6, 0, ""),
+        new W("mu32", "Pixel Art", "MUSIC", 2, 2, 1, 8, 0, ""),
+        new W("mu33", "Spectrum", "MUSIC", 2, 2, 1, 8, 0, ""),
+        new W("mu34", "Big Initial", "MUSIC", 2, 2, 1, 6, 0, ""),
+        new W("mu35", "Time Left", "MUSIC", 2, 2, 1, 8, 0, ""),
+        new W("mu36", "Mini Bar", "MUSIC", 4, 1, 1, 7, 0, ""),
+        new W("mu37", "Progress Line", "MUSIC", 4, 1, 1, 8, 0, ""),
+        new W("mu38", "Art Strip", "MUSIC", 4, 1, 1, 8, 0, ""),
+        new W("mu39", "LCD Strip", "MUSIC", 4, 1, 1, 8, 0, ""),
+        new W("mu40", "Ticker", "MUSIC", 4, 1, 1, 8, 0, "")
     };
 
     public static W byKey(String key) {

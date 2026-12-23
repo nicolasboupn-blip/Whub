@@ -4,6 +4,13 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.INTERNET" />
 
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+    </queries>
+
     <application
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
@@ -27,6 +34,17 @@
                 <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
             </intent-filter>
         </activity>
+
+        <!-- Reads the active media session for the music widgets (user must grant notification access) -->
+        <service
+            android:name=".MediaListener"
+            android:exported="true"
+            android:label="Widget Hub music"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
 
         <!-- Handles widget taps (counters, dice, ...) and the minute tick for live widgets -->
         <receiver
@@ -7557,6 +7575,446 @@
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/w_sc20" />
+        </receiver>
+        <receiver
+            android:name=".Pmu01"
+            android:exported="true"
+            android:label="@string/l_mu01">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_mu01" />
+        </receiver>
+        <receiver
+            android:name=".Pmu02"
+            android:exported="true"
+            android:label="@string/l_mu02">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_mu02" />
+        </receiver>
+        <receiver
+            android:name=".Pmu03"
+            android:exported="true"
+            android:label="@string/l_mu03">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_mu03" />
+        </receiver>
+        <receiver
+            android:name=".Pmu04"
+            android:exported="true"
+            android:label="@string/l_mu04">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_mu04" />
+        </receiver>
+        <receiver
+            android:name=".Pmu05"
+            android:exported="true"
+            android:label="@string/l_mu05">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_mu05" />
+        </receiver>
+        <receiver
+            android:name=".Pmu06"
+            android:exported="true"
+            android:label="@string/l_mu06">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_mu06" />
+        </receiver>
+        <receiver
+            android:name=".Pmu07"
+            android:exported="true"
+            android:label="@string/l_mu07">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_mu07" />
+        </receiver>
+        <receiver
+            android:name=".Pmu08"
+            android:exported="true"
+            android:label="@string/l_mu08">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_mu08" />
+        </receiver>
+        <receiver
+            android:name=".Pmu09"
+            android:exported="true"
+            android:label="@string/l_mu09">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_mu09" />
+        </receiver>
+        <receiver
+            android:name=".Pmu10"
+            android:exported="true"
+            android:label="@string/l_mu10">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_mu10" />
+        </receiver>
+        <receiver
+            android:name=".Pmu11"
+            android:exported="true"
+            android:label="@string/l_mu11">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_mu11" />
+        </receiver>
+        <receiver
+            android:name=".Pmu12"
+            android:exported="true"
+            android:label="@string/l_mu12">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_mu12" />
+        </receiver>
+        <receiver
+            android:name=".Pmu13"
+            android:exported="true"
+            android:label="@string/l_mu13">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_mu13" />
+        </receiver>
+        <receiver
+            android:name=".Pmu14"
+            android:exported="true"
+            android:label="@string/l_mu14">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_mu14" />
+        </receiver>
+        <receiver
+            android:name=".Pmu15"
+            android:exported="true"
+            android:label="@string/l_mu15">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_mu15" />
+        </receiver>
+        <receiver
+            android:name=".Pmu16"
+            android:exported="true"
+            android:label="@string/l_mu16">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_mu16" />
+        </receiver>
+        <receiver
+            android:name=".Pmu17"
+            android:exported="true"
+            android:label="@string/l_mu17">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_mu17" />
+        </receiver>
+        <receiver
+            android:name=".Pmu18"
+            android:exported="true"
+            android:label="@string/l_mu18">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_mu18" />
+        </receiver>
+        <receiver
+            android:name=".Pmu19"
+            android:exported="true"
+            android:label="@string/l_mu19">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_mu19" />
+        </receiver>
+        <receiver
+            android:name=".Pmu20"
+            android:exported="true"
+            android:label="@string/l_mu20">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_mu20" />
+        </receiver>
+        <receiver
+            android:name=".Pmu21"
+            android:exported="true"
+            android:label="@string/l_mu21">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_mu21" />
+        </receiver>
+        <receiver
+            android:name=".Pmu22"
+            android:exported="true"
+            android:label="@string/l_mu22">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_mu22" />
+        </receiver>
+        <receiver
+            android:name=".Pmu23"
+            android:exported="true"
+            android:label="@string/l_mu23">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_mu23" />
+        </receiver>
+        <receiver
+            android:name=".Pmu24"
+            android:exported="true"
+            android:label="@string/l_mu24">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_mu24" />
+        </receiver>
+        <receiver
+            android:name=".Pmu25"
+            android:exported="true"
+            android:label="@string/l_mu25">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_mu25" />
+        </receiver>
+        <receiver
+            android:name=".Pmu26"
+            android:exported="true"
+            android:label="@string/l_mu26">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_mu26" />
+        </receiver>
+        <receiver
+            android:name=".Pmu27"
+            android:exported="true"
+            android:label="@string/l_mu27">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_mu27" />
+        </receiver>
+        <receiver
+            android:name=".Pmu28"
+            android:exported="true"
+            android:label="@string/l_mu28">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_mu28" />
+        </receiver>
+        <receiver
+            android:name=".Pmu29"
+            android:exported="true"
+            android:label="@string/l_mu29">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_mu29" />
+        </receiver>
+        <receiver
+            android:name=".Pmu30"
+            android:exported="true"
+            android:label="@string/l_mu30">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_mu30" />
+        </receiver>
+        <receiver
+            android:name=".Pmu31"
+            android:exported="true"
+            android:label="@string/l_mu31">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_mu31" />
+        </receiver>
+        <receiver
+            android:name=".Pmu32"
+            android:exported="true"
+            android:label="@string/l_mu32">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_mu32" />
+        </receiver>
+        <receiver
+            android:name=".Pmu33"
+            android:exported="true"
+            android:label="@string/l_mu33">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_mu33" />
+        </receiver>
+        <receiver
+            android:name=".Pmu34"
+            android:exported="true"
+            android:label="@string/l_mu34">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_mu34" />
+        </receiver>
+        <receiver
+            android:name=".Pmu35"
+            android:exported="true"
+            android:label="@string/l_mu35">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_mu35" />
+        </receiver>
+        <receiver
+            android:name=".Pmu36"
+            android:exported="true"
+            android:label="@string/l_mu36">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_mu36" />
+        </receiver>
+        <receiver
+            android:name=".Pmu37"
+            android:exported="true"
+            android:label="@string/l_mu37">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_mu37" />
+        </receiver>
+        <receiver
+            android:name=".Pmu38"
+            android:exported="true"
+            android:label="@string/l_mu38">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_mu38" />
+        </receiver>
+        <receiver
+            android:name=".Pmu39"
+            android:exported="true"
+            android:label="@string/l_mu39">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_mu39" />
+        </receiver>
+        <receiver
+            android:name=".Pmu40"
+            android:exported="true"
+            android:label="@string/l_mu40">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_mu40" />
         </receiver>
     </application>
 </manifest>
