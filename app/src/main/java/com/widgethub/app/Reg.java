@@ -19,7 +19,7 @@ public final class Reg {
         public String provider() { return "com.widgethub.app.P" + key; }
     }
 
-    public static final String[] CATS = {"TIME", "DATE", "DEVICE", "TOOLS", "QUICK", "TEXT", "ART", "GAMES", "HEALTH", "FOCUS", "WORLD", "CALC", "CYCLES", "FACTS", "METERS", "SIGNS", "GAUGES", "COUNTERS", "HABITS", "RANDOM", "TIMERS", "GENART", "CALENDAR", "KNOWLEDGE", "SYSTEM", "TYPE", "LIGHTS"};
+    public static final String[] CATS = {"TIME", "DATE", "DEVICE", "TOOLS", "QUICK", "TEXT", "ART", "GAMES", "HEALTH", "FOCUS", "WORLD", "CALC", "CYCLES", "FACTS", "METERS", "SIGNS", "GAUGES", "COUNTERS", "HABITS", "RANDOM", "TIMERS", "GENART", "CALENDAR", "KNOWLEDGE", "SYSTEM", "TYPE", "LIGHTS", "SCHOOL"};
 
     public static final W[] ALL = {
         new W("block", "Block Clock", "TIME", 4, 2, 1, 0, 0, ""),
@@ -685,7 +685,27 @@ public final class Reg {
         new W("lt141", "Purple Glow Orb", "LIGHTS", 2, 2, 0, 0, 0, ""),
         new W("lt142", "Pink Glow Orb", "LIGHTS", 2, 2, 0, 0, 0, ""),
         new W("lt143", "Multicolor Glow Orb", "LIGHTS", 2, 2, 0, 0, 0, ""),
-        new W("lt144", "Gold Glow Orb", "LIGHTS", 2, 2, 0, 0, 0, "")
+        new W("lt144", "Gold Glow Orb", "LIGHTS", 2, 2, 0, 0, 0, ""),
+        new W("sc01", "Now (wide)", "SCHOOL", 4, 2, 1, 0, 0, ""),
+        new W("sc02", "Now Ring", "SCHOOL", 2, 2, 1, 0, 0, ""),
+        new W("sc03", "Next Lesson", "SCHOOL", 4, 2, 1, 0, 0, ""),
+        new W("sc04", "Minutes Left", "SCHOOL", 2, 1, 1, 0, 0, ""),
+        new W("sc05", "Now and Next", "SCHOOL", 4, 2, 1, 0, 0, ""),
+        new W("sc06", "Day List", "SCHOOL", 4, 4, 1, 0, 0, ""),
+        new W("sc07", "Day Progress", "SCHOOL", 4, 1, 1, 0, 0, ""),
+        new W("sc08", "Week Grid", "SCHOOL", 4, 4, 1, 0, 0, ""),
+        new W("sc09", "Day Timeline", "SCHOOL", 4, 2, 1, 0, 0, ""),
+        new W("sc10", "School Day Ring", "SCHOOL", 2, 2, 1, 0, 0, ""),
+        new W("sc11", "Lessons Left", "SCHOOL", 2, 2, 1, 0, 0, ""),
+        new W("sc12", "School Ends In", "SCHOOL", 2, 1, 1, 0, 0, ""),
+        new W("sc13", "Next Bell", "SCHOOL", 2, 2, 1, 0, 0, ""),
+        new W("sc14", "Tomorrow", "SCHOOL", 4, 2, 1, 0, 0, ""),
+        new W("sc15", "Find Subject", "SCHOOL", 4, 2, 1, 0, 1, "M"),
+        new W("sc16", "Lesson Strip", "SCHOOL", 4, 1, 1, 0, 0, ""),
+        new W("sc17", "Lessons Per Day", "SCHOOL", 4, 2, 1, 0, 0, ""),
+        new W("sc18", "School Clock", "SCHOOL", 2, 2, 1, 0, 0, ""),
+        new W("sc19", "Room Now", "SCHOOL", 2, 2, 1, 0, 0, ""),
+        new W("sc20", "Teacher Now", "SCHOOL", 2, 2, 1, 0, 0, "")
     };
 
     public static W byKey(String key) {

@@ -127,8 +127,9 @@ from widgets2 import TABLE2, CATS2
 from widgets3 import TABLE3, CATS3
 from widgets4 import TABLE4
 from widgets5 import TABLE5
-TABLE = TABLE + TABLE2 + TABLE3 + TABLE4 + TABLE5
-CATS = ["TIME", "DATE", "DEVICE", "TOOLS", "QUICK", "TEXT", "ART"] + CATS2 + CATS3 + ['LIGHTS']
+from widgets6 import TABLE6
+TABLE = TABLE + TABLE2 + TABLE3 + TABLE4 + TABLE5 + TABLE6
+CATS = ["TIME", "DATE", "DEVICE", "TOOLS", "QUICK", "TEXT", "ART"] + CATS2 + CATS3 + ['LIGHTS', 'SCHOOL']
 
 
 def jstr(s):
