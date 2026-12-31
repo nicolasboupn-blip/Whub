@@ -13,6 +13,11 @@ class ZoneReceiver : BroadcastReceiver() {
                 if (id < 0) return
                 val info = android.appwidget.AppWidgetManager.getInstance(ctx).getAppWidgetInfo(id) ?: return
                 val w = Reg.byProvider(info.provider.className) ?: return
+                if (w.cat == "RADIO") {
+                    RadioService.act(ctx, code)
+                    Render.update(ctx, id)
+                    return
+                }
                 if (w.cat == "MUSIC") {
                     MusicCtl.act(ctx, code)
                     Render.update(ctx, id)

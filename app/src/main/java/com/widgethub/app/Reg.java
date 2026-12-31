@@ -19,7 +19,7 @@ public final class Reg {
         public String provider() { return "com.widgethub.app.P" + key; }
     }
 
-    public static final String[] CATS = {"TIME", "DATE", "DEVICE", "TOOLS", "QUICK", "TEXT", "ART", "GAMES", "HEALTH", "FOCUS", "WORLD", "CALC", "CYCLES", "FACTS", "METERS", "SIGNS", "GAUGES", "COUNTERS", "HABITS", "RANDOM", "TIMERS", "GENART", "CALENDAR", "KNOWLEDGE", "SYSTEM", "TYPE", "LIGHTS", "SCHOOL", "MUSIC"};
+    public static final String[] CATS = {"TIME", "DATE", "DEVICE", "TOOLS", "QUICK", "TEXT", "ART", "GAMES", "HEALTH", "FOCUS", "WORLD", "CALC", "CYCLES", "FACTS", "METERS", "SIGNS", "GAUGES", "COUNTERS", "HABITS", "RANDOM", "TIMERS", "GENART", "CALENDAR", "KNOWLEDGE", "SYSTEM", "TYPE", "LIGHTS", "SCHOOL", "MUSIC", "RADIO"};
 
     public static final W[] ALL = {
         new W("block", "Block Clock", "TIME", 4, 2, 1, 0, 0, ""),
@@ -745,7 +745,15 @@ public final class Reg {
         new W("mu37", "Progress Line", "MUSIC", 4, 1, 1, 8, 0, ""),
         new W("mu38", "Art Strip", "MUSIC", 4, 1, 1, 8, 0, ""),
         new W("mu39", "LCD Strip", "MUSIC", 4, 1, 1, 8, 0, ""),
-        new W("mu40", "Ticker", "MUSIC", 4, 1, 1, 8, 0, "")
+        new W("mu40", "Ticker", "MUSIC", 4, 1, 1, 8, 0, ""),
+        new W("ra01", "UVB-76 Waterfall", "RADIO", 4, 2, 1, 13, 0, ""),
+        new W("ra02", "Buzzer Mute", "RADIO", 2, 1, 1, 14, 0, ""),
+        new W("ra03", "Mini Waterfall", "RADIO", 2, 2, 1, 14, 0, ""),
+        new W("ra04", "Waterfall Strip", "RADIO", 4, 1, 1, 14, 0, ""),
+        new W("ra05", "Signal Ring", "RADIO", 2, 2, 1, 14, 0, ""),
+        new W("ra06", "Radio Power", "RADIO", 2, 1, 1, 15, 0, ""),
+        new W("ra07", "Buzzer Spectrum", "RADIO", 4, 2, 1, 14, 0, ""),
+        new W("ra08", "Tuning Dial", "RADIO", 4, 1, 1, 14, 0, "")
     };
 
     public static W byKey(String key) {

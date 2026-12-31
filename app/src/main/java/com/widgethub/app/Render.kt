@@ -54,10 +54,12 @@ object Render {
     fun preview(ctx: Context, w: Reg.W, s: Style): Bitmap {
         val d = demo(w.key)
         Music.demo = true
+        Radio.demo = true
         try {
             return draw(ctx, w, s, d.first, d.second, w.defW(), w.defH())
         } finally {
             Music.demo = false
+            Radio.demo = false
         }
     }
 
@@ -94,6 +96,10 @@ object Render {
 
     fun updateAll(ctx: Context) {
         for (w in Reg.ALL) for (id in idsOf(ctx, w)) update(ctx, id)
+    }
+
+    fun updateRadio(ctx: Context) {
+        for (w in Reg.ALL) if (w.cat == "RADIO") for (id in idsOf(ctx, w)) update(ctx, id)
     }
 
     fun updateMusic(ctx: Context) {

@@ -1449,4 +1449,20 @@
     <string name="d_mu39">Music  4x1</string>
     <string name="l_mu40">Ticker</string>
     <string name="d_mu40">Music  4x1</string>
+    <string name="l_ra01">UVB-76 Waterfall</string>
+    <string name="d_ra01">Radio  4x2</string>
+    <string name="l_ra02">Buzzer Mute</string>
+    <string name="d_ra02">Radio  2x1</string>
+    <string name="l_ra03">Mini Waterfall</string>
+    <string name="d_ra03">Radio  2x2</string>
+    <string name="l_ra04">Waterfall Strip</string>
+    <string name="d_ra04">Radio  4x1</string>
+    <string name="l_ra05">Signal Ring</string>
+    <string name="d_ra05">Radio  2x2</string>
+    <string name="l_ra06">Radio Power</string>
+    <string name="d_ra06">Radio  2x1</string>
+    <string name="l_ra07">Buzzer Spectrum</string>
+    <string name="d_ra07">Radio  4x2</string>
+    <string name="l_ra08">Tuning Dial</string>
+    <string name="d_ra08">Radio  4x1</string>
 </resources>

@@ -8,7 +8,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 APP = os.path.join(ROOT, "app", "src", "main")
 PKG = "com.widgethub.app"
 
-# zmode: 6-12 are music modes (see Zones.kt)
+# zmode: 6-12 are music modes, 13-15 radio modes (see Zones.kt)
 # zmode: 0 tap opens app, 1 left/right halves, 2 eight tiles, 3 four columns, 4 whole widget is one launcher, 5 tap anywhere
 # needs bits: 1 text, 2 date, 4 has state (reset button)
 # (key, label, cat, cells w, cells h, live, zmode, needs, default text)
@@ -130,8 +130,9 @@ from widgets4 import TABLE4
 from widgets5 import TABLE5
 from widgets6 import TABLE6
 from widgets7 import TABLE7
-TABLE = TABLE + TABLE2 + TABLE3 + TABLE4 + TABLE5 + TABLE6 + TABLE7
-CATS = ["TIME", "DATE", "DEVICE", "TOOLS", "QUICK", "TEXT", "ART"] + CATS2 + CATS3 + ['LIGHTS', 'SCHOOL', 'MUSIC']
+from widgets8 import TABLE8
+TABLE = TABLE + TABLE2 + TABLE3 + TABLE4 + TABLE5 + TABLE6 + TABLE7 + TABLE8
+CATS = ["TIME", "DATE", "DEVICE", "TOOLS", "QUICK", "TEXT", "ART"] + CATS2 + CATS3 + ['LIGHTS', 'SCHOOL', 'MUSIC', 'RADIO']
 
 
 def jstr(s):
@@ -263,6 +264,10 @@ public final class Reg {
 
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <queries>
         <intent>
@@ -273,6 +278,7 @@ public final class Reg {
 
     <application
         android:allowBackup="true"
+        android:usesCleartextTraffic="true"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:theme="@style/AppTheme">
@@ -305,6 +311,12 @@ public final class Reg {
                 <action android:name="android.service.notification.NotificationListenerService" />
             </intent-filter>
         </service>
+
+        <!-- UVB-76 stream player (foreground service) -->
+        <service
+            android:name=".RadioService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
 
         <!-- Handles widget taps (counters, dice, ...) and the minute tick for live widgets -->
         <receiver

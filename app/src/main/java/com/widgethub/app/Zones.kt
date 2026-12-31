@@ -53,6 +53,9 @@ object Zones {
             9 -> for (z in 0..7) rv.setOnClickPendingIntent(Z[z], zone(ctx, id, if (z % 4 < 2) 5 else 4, base + z))
             11 -> rv.setOnClickPendingIntent(R.id.w_root, zone(ctx, id, 2, base + 8))
             12 -> rv.setOnClickPendingIntent(R.id.w_root, zone(ctx, id, 0, base + 8))
+            13 -> for (z in 0..7) rv.setOnClickPendingIntent(Z[z], zone(ctx, id, if (z % 4 < 2) 7 else 8, base + z))
+            14 -> rv.setOnClickPendingIntent(R.id.w_root, zone(ctx, id, 7, base + 8))
+            15 -> rv.setOnClickPendingIntent(R.id.w_root, zone(ctx, id, 8, base + 8))
             else -> rv.setOnClickPendingIntent(R.id.w_root, act(ctx, null, base + 8))
         }
     }

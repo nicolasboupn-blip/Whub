@@ -35,7 +35,8 @@ public final class Faces {
             || FExtra.draw(key, c, r[2], r[3], k)
             || FLights.draw(key, c, r[2], r[3], k)
             || FSchool.draw(key, c, r[2], r[3], k)
-            || FMusic.draw(key, c, r[2], r[3], k);
+            || FMusic.draw(key, c, r[2], r[3], k)
+            || FRadio.draw(key, c, r[2], r[3], k);
         if (!ok) Gfx.txt(c, key, 0, r[3] / 2f, k.dp(14f), k.fg, android.graphics.Paint.Align.LEFT, k.mono);
         c.restore();
     }

@@ -3,6 +3,10 @@
 
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <queries>
         <intent>
@@ -13,6 +17,7 @@
 
     <application
         android:allowBackup="true"
+        android:usesCleartextTraffic="true"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:theme="@style/AppTheme">
@@ -45,6 +50,12 @@
                 <action android:name="android.service.notification.NotificationListenerService" />
             </intent-filter>
         </service>
+
+        <!-- UVB-76 stream player (foreground service) -->
+        <service
+            android:name=".RadioService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
 
         <!-- Handles widget taps (counters, dice, ...) and the minute tick for live widgets -->
         <receiver
@@ -8015,6 +8026,94 @@
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/w_mu40" />
+        </receiver>
+        <receiver
+            android:name=".Pra01"
+            android:exported="true"
+            android:label="@string/l_ra01">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_ra01" />
+        </receiver>
+        <receiver
+            android:name=".Pra02"
+            android:exported="true"
+            android:label="@string/l_ra02">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_ra02" />
+        </receiver>
+        <receiver
+            android:name=".Pra03"
+            android:exported="true"
+            android:label="@string/l_ra03">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_ra03" />
+        </receiver>
+        <receiver
+            android:name=".Pra04"
+            android:exported="true"
+            android:label="@string/l_ra04">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_ra04" />
+        </receiver>
+        <receiver
+            android:name=".Pra05"
+            android:exported="true"
+            android:label="@string/l_ra05">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_ra05" />
+        </receiver>
+        <receiver
+            android:name=".Pra06"
+            android:exported="true"
+            android:label="@string/l_ra06">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_ra06" />
+        </receiver>
+        <receiver
+            android:name=".Pra07"
+            android:exported="true"
+            android:label="@string/l_ra07">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_ra07" />
+        </receiver>
+        <receiver
+            android:name=".Pra08"
+            android:exported="true"
+            android:label="@string/l_ra08">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_ra08" />
         </receiver>
     </application>
 </manifest>
