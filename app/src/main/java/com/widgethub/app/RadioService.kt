@@ -115,26 +115,103 @@ class RadioService : Service() {
     }
 
     // ---- stream -----------------------------------------------------------------------------
+    private fun streamUrl(): String {
+        val u = getSharedPreferences("radio", Context.MODE_PRIVATE).getString("url", URL)
+        return if (u.isNullOrBlank()) URL else u.trim()
+    }
+
+    /** Returns null when the server answers with something that looks like audio, else a short reason. */
+    private fun probe(u: String): String? {
+        var c: java.net.HttpURLConnection? = null
+        return try {
+            c = java.net.URL(u).openConnection() as java.net.HttpURLConnection
+            c.connectTimeout = 8000
+            c.readTimeout = 8000
+            c.setRequestProperty("Icy-MetaData", "0")
+            val code = c.responseCode
+            if (code !in 200..299) "HTTP $code"
+            else if ((c.contentType ?: "").contains("html", true)) "NOT AUDIO"
+            else null
+        } catch (e: java.net.UnknownHostException) {
+            "NO HOST"
+        } catch (e: java.net.SocketTimeoutException) {
+            "TIMEOUT"
+        } catch (e: Exception) {
+            val m = e.message ?: e.javaClass.simpleName
+            if (m.contains("status line", true)) null else "NET " + m.take(40)
+        } finally {
+            try { c?.disconnect() } catch (e: Exception) {}
+        }
+    }
+
+    @Volatile private var liveReached = false
+
     private fun loop() {
         while (!stopping) {
-            try {
-                play()
-            } catch (e: Throwable) {
+            val u = streamUrl()
+            Radio.status = "CONNECTING"
+            liveReached = false
+            val pe = probe(u)
+            if (pe != null) {
+                Radio.status = "ERR $pe"
+                Radio.err = pe
+            } else {
+                try {
+                    play(u)
+                } catch (e: Throwable) {
+                    Radio.err = "decoder: " + e.javaClass.simpleName + " " + (e.message ?: "")
+                    if (!liveReached && !stopping) {
+                        try {
+                            playSimple(u)
+                        } catch (e2: Throwable) {
+                            Radio.status = "ERR DECODE"
+                            Radio.err += " | player: " + e2.javaClass.simpleName + " " + (e2.message ?: "")
+                        }
+                    }
+                }
             }
-            if (stopping) break
-            Radio.status = "RECONNECTING"
+            notifyNow()
             var i = 0
             while (i < 30 && !stopping) { Thread.sleep(100); i++ }
         }
     }
 
-    private fun play() {
+    /** Fallback: plain MediaPlayer (sound only, no waterfall). */
+    private fun playSimple(u: String) {
+        val mp = android.media.MediaPlayer()
+        try {
+            var bad = false
+            mp.setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build())
+            mp.setDataSource(u)
+            mp.setOnErrorListener { _, what, extra ->
+                bad = true
+                Radio.err = "player $what/$extra"
+                true
+            }
+            mp.prepare()
+            mp.start()
+            Radio.status = "AUDIO ONLY"
+            notifyNow()
+            var last = !Radio.muted
+            while (!stopping && !bad) {
+                if (last != Radio.muted) {
+                    last = Radio.muted
+                    mp.setVolume(if (last) 0f else 1f, if (last) 0f else 1f)
+                }
+                Thread.sleep(200)
+            }
+        } finally {
+            try { mp.release() } catch (e: Exception) {}
+        }
+    }
+
+    private fun play(u: String) {
         var ex: MediaExtractor? = null
         var codec: MediaCodec? = null
         var track: AudioTrack? = null
         try {
             ex = MediaExtractor()
-            ex.setDataSource(URL)
+            ex.setDataSource(u)
             var idx = -1
             var fmt: MediaFormat? = null
             for (i in 0 until ex.trackCount) {
@@ -178,6 +255,8 @@ class RadioService : Service() {
                         track = makeTrack(sr, ch)
                         track.play()
                         Radio.status = "LIVE"
+                        Radio.err = ""
+                        liveReached = true
                         notifyNow()
                     }
                     val out = codec.getOutputBuffer(ob)!!

@@ -28,6 +28,14 @@ class MainActivity : Activity() {
     private var tab = 0
     private val tabViews = ArrayList<android.widget.TextView>()
     private lateinit var musicStatus: TextView
+    private lateinit var radioStatus: TextView
+    private val radioH = android.os.Handler(android.os.Looper.getMainLooper())
+    private val radioPoll = object : Runnable {
+        override fun run() {
+            if (::radioStatus.isInitialized) radioStatus.text = "Status: " + Radio.status + (if (Radio.err.isNotEmpty() && Radio.status != "LIVE") "\n" + Radio.err else "")
+            radioH.postDelayed(this, 1000)
+        }
+    }
 
     override fun onCreate(b: Bundle?) {
         super.onCreate(b)
@@ -57,6 +65,28 @@ class MainActivity : Activity() {
             try { startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)) } catch (e: Exception) {}
         }, 10)
         col.add(music, 12)
+
+        // UVB-76 radio widgets
+        val radio = Ui.card(this)
+        radio.addView(Ui.section(this, "RADIO WIDGETS (UVB-76)"))
+        radioStatus = Ui.text(this, "", 12f, Ui.TEXT)
+        radio.add(radioStatus, 6)
+        val urlBox = android.widget.EditText(this)
+        urlBox.setText(getSharedPreferences("radio", MODE_PRIVATE).getString("url", RadioService.URL))
+        urlBox.setTextColor(Ui.TEXT)
+        urlBox.textSize = 12f
+        urlBox.isSingleLine = true
+        urlBox.background = Ui.round(this, 0xFF222222.toInt(), 8)
+        urlBox.setPadding(dp(10), dp(8), dp(10), dp(8))
+        radio.add(urlBox, 8)
+        radio.add(Ui.text(this, "Stream URL (any live Icecast/MP3/OGG stream of 4625 kHz works). Tap Save, then start it.", 11f, Ui.SUB), 4)
+        radio.add(Ui.button(this, "Save URL and restart", false) {
+            getSharedPreferences("radio", MODE_PRIVATE).edit().putString("url", urlBox.text.toString().trim()).apply()
+            if (Radio.on) RadioService.stop(this)
+            radioH.postDelayed({ RadioService.start(this) }, 600)
+        }, 8)
+        radio.add(Ui.button(this, "Start / stop radio", false) { RadioService.act(this, 8) }, 8)
+        col.add(radio, 12)
 
         // default style (used by new widgets)
         val defaults = Ui.card(this)
@@ -143,8 +173,15 @@ class MainActivity : Activity() {
         return s.contains(packageName)
     }
 
+    override fun onPause() {
+        radioH.removeCallbacks(radioPoll)
+        super.onPause()
+    }
+
     override fun onResume() {
         super.onResume()
+        radioH.removeCallbacks(radioPoll)
+        radioH.post(radioPoll)
         if (::musicStatus.isInitialized) {
             val on = musicOn()
             musicStatus.text = if (on) "Music access: ON" else "Music access: OFF (buttons work, titles and covers need it)"

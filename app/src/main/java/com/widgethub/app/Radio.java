@@ -7,6 +7,7 @@ public final class Radio {
     static final int COLS = 96, ROWS = 48;
     public static volatile boolean on, muted, demo;
     static volatile String status = "OFF";
+    static volatile String err = "";
     static volatile float level;
 
     private static final byte[][] buf = new byte[ROWS][COLS];
